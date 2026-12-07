@@ -4,6 +4,7 @@
 data/*.jsonl
 data/_stats/
 !data/manifest.json
+!data/diagnostic_suite.jsonl
 # python
 __pycache__/
 *.pyc
@@ -17,3 +18,5 @@ checkpoints/
 outputs/evals/judge_raw/
 outputs/judge_dev_candidates/
 outputs/human_sheets/
+*.md.bak
+outputs/evals/error_analysis_candidates.json
