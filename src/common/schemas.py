@@ -40,6 +40,13 @@ class InputItem(_Strict):
     context_ar: Optional[str] = None    # preceding sentence (ambiguity_with_context)
     context_ru: Optional[str] = None
     expected: Optional[str] = None      # English description of the required behaviour
+    # Optional machine-checkable markers for the TARGET side (added in step 2, all optional).
+    # A list = alternatives: required -> at least one must appear; forbidden -> none may appear.
+    # Whole-token match after normalisation; "re:<regex>" for a regex. See docs/diagnostic_authoring.md
+    required_ar: Optional[list[str]] = None
+    forbidden_ar: Optional[list[str]] = None
+    required_ru: Optional[list[str]] = None
+    forbidden_ru: Optional[list[str]] = None
 
     @model_validator(mode="after")
     def _diag_fields(self):

@@ -93,9 +93,9 @@ def sample_whole_docs(rows, target, seed):
     return out
 
 
-def build(rows_iter, source_name, doc_id_kind, target, dev_frac, test_frac, seed, prefix):
+def build(rows_iter, source_name, doc_id_kind, target, dev_frac, test_frac, seed, prefix, extra=None):
     raw = list(rows_iter)
-    stats = {"source": source_name, "doc_id_kind": doc_id_kind, "seed": seed,
+    stats = {"source": source_name, "doc_id_kind": doc_id_kind, "seed": seed, **(extra or {}),
              "raw_rows": len(raw), "filters": {}, "thresholds": {
                  "min_chars": MIN_CHARS, "max_chars": MAX_CHARS, "max_len_ratio": MAX_LEN_RATIO,
                  "min_script_share": MIN_SCRIPT_SHARE}}
@@ -159,6 +159,7 @@ if __name__ == "__main__":
     else:
         it, name, kind, prefix = (load_unpc(a.scan, a.block), f"Helsinki-NLP/un_pc ar-ru (first {a.scan} rows)",
                                   "pseudo_contiguous_block", "unpc")
-    s = build(it, name, kind, a.target, a.dev_frac, a.test_frac, a.seed, prefix)
+    s = build(it, name, kind, a.target, a.dev_frac, a.test_frac, a.seed, prefix,
+              extra={"unpc_scan_rows": a.scan, "unpc_block_lines": a.block} if a.source == "unpc" else None)
     print("splits:", s["splits"], "| quarantined:", s["flores_quarantined"],
           "| leakage check passed:", s["leakage_check_passed"])

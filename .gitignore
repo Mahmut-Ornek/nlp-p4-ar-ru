@@ -4,6 +4,7 @@
 data/*.jsonl
 data/_stats/
 !data/manifest.json
+!data/diagnostic_suite.jsonl
 # python
 __pycache__/
 *.pyc
@@ -13,3 +14,5 @@ __pycache__/
 checkpoints/
 *.safetensors
 *.bin
+*.md.bak
+outputs/evals/error_analysis_candidates.json

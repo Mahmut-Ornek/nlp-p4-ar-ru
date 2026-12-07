@@ -4,7 +4,9 @@ Sentences are template-generated nonsense; numbers coming out of it mean nothing
     python -m scripts.make_mock_data --out /tmp/mock
       /tmp/mock/flores_snapshot/{dev,devtest}/{arb_Arab,rus_Cyrl,eng_Latn}.parquet
       /tmp/mock/domain.jsonl            (with planted duplicates + planted FLORES leaks)
-      /tmp/mock/predictions/*.jsonl     (direct, pivot, and a deliberately broken system)
+      /tmp/mock/predictions/*.jsonl     (direct, pivot, a deliberately broken system, *_diag files)
+      /tmp/mock/diagnostic_sheet.tsv    (template examples x5 -> run scripts.csv_to_diagnostic_jsonl)
+      /tmp/mock/evals/judge_*.jsonl, human_eval_*.jsonl   (mock judge + human files)
 """
 import argparse
 import random
@@ -14,7 +16,11 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.csv_to_diagnostic_jsonl import convert, read_sheet  # noqa: E402
 from src.common.io import write_jsonl  # noqa: E402
+
+TEMPLATE = Path(__file__).resolve().parents[1] / "docs" / "diagnostic_authoring_template.tsv"
+ERROR_TYPES = ["gender_erasure", "entity_drift", "mistranslation", "omission", "fluency", "polarity", "role_swap"]
 
 AR_W = "المدينة الحكومة الطالبة الطبيب الأمم المتحدة اليوم غدا قرر أعلن المجلس التقرير الاجتماع الوزير السلام الاقتصاد المدرسة الحافلة المتحف اللوحة".split()
 RU_W = "город правительство студентка врач ООН сегодня завтра решил объявил совет доклад встреча министр мир экономика школа автобус музей картина".split()
@@ -103,6 +109,96 @@ def predictions(out: Path, rng, flores):
             write_jsonl(out / "predictions" / f"{s}_{tag}.jsonl", r)
 
 
+def diagnostic_sheet(out: Path, copies: int = 5) -> list[dict]:
+    lines = TEMPLATE.read_text(encoding="utf-8").splitlines()
+    header, body = lines[0], [l for l in lines[1:] if l.startswith("EXAMPLE_")]
+    rows = [header] + [l.replace("EXAMPLE_", f"mock{c}_", 1) for c in range(copies) for l in body]
+    (out / "diagnostic_sheet.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    items, errors, _ = convert(read_sheet(out / "diagnostic_sheet.tsv"))
+    assert not errors, errors
+    return items
+
+
+def diag_predictions(out: Path, rng, items):
+    by_pair = {}
+    for it in items:
+        by_pair.setdefault(it["pair_id"], []).append(it)
+    wrong_sense = {"ru": "Мы издалека увидели глаз.", "ar": "رأينا العين من بعيد."}
+    for direction in ("ar->ru", "ru->ar"):
+        src, tgt = direction.split("->")
+        rows = {"nllb_direct": [], "nllb_pivot": []}
+        for it in items:
+            twin = next(t for t in by_pair[it["pair_id"]] if t is not it)
+            base = {"id": it["id"], "item_set": "diagnostic", "direction": direction,
+                    "model": "facebook/nllb-200-distilled-600M", "decoding": "beam4"}
+            cat = it["category"]
+            if cat in ("gender_pivot_trap", "role_swap") or (cat == "polarity_flip" and rng.random() < 0.5):
+                piv = twin[tgt]                      # pivot loses the distinction
+            elif cat.startswith("ambiguity"):
+                piv = wrong_sense[tgt]
+            else:
+                piv = it[tgt]
+            rows["nllb_direct"].append({**base, "system": "nllb_direct", "prediction": it[tgt],
+                                        "pivot_en": None, "latency_ms": rng.uniform(80, 160)})
+            rows["nllb_pivot"].append({**base, "system": "nllb_pivot", "prediction": piv,
+                                       "pivot_en": it.get("en_ref") or "mock", "latency_ms": rng.uniform(170, 320)})
+        for s_, r in rows.items():
+            write_jsonl(out / "predictions" / f"{s_}_{src}_{tgt}_diag.jsonl", r)
+
+
+def _verdict(rng, better, p_right, p_review=0.05):
+    x = rng.random()
+    if x < p_review:
+        return "Review"
+    if x < p_review + p_right:
+        return better
+    return "Tie" if rng.random() < 0.3 else ("B" if better == "A" else "A")
+
+
+def judges_and_humans(out: Path, rng, items):
+    ev = out / "evals"
+    for jm, nc_review, quality in (("jev", 0.8, 0.85), ("gpt_mock", 0.35, 0.75)):
+        rows = []
+        for direction in ("ar->ru", "ru->ar"):
+            work = [("flores_devtest", f"flores_devtest_{i + 1:04d}", None) for i in range(200)]
+            work += [("diagnostic", it["id"], it["category"]) for it in items]
+            for iset, iid, cat in work:
+                a_is_direct = rng.random() < 0.5
+                sa, sb = ("nllb_direct", "nllb_pivot") if a_is_direct else ("nllb_pivot", "nllb_direct")
+                direct_label = "A" if a_is_direct else "B"
+                better = direct_label if (iset == "diagnostic" or rng.random() < 0.7) else ("B" if a_is_direct else "A")
+                if cat == "ambiguity_no_context":
+                    r1 = "Review" if rng.random() < nc_review else better
+                else:
+                    r1 = _verdict(rng, better, quality - 0.1)
+                r3 = r1 if rng.random() < 0.8 and r1 != "Review" else _verdict(rng, better, quality)
+                consistent = rng.random() < 0.9
+                rows.append({"id": iid, "item_set": iset, "direction": direction, "judge_model": jm,
+                             "prompt_version": "mock", "system_A": sa, "system_B": sb,
+                             "round1_blind": {"verdict": r1, "evidence": "mock"},
+                             "round2_swapped": {"verdict_mapped_to_orig": r1 if consistent else "Review",
+                                                "position_consistent": consistent},
+                             "round3_with_ref": {"verdict": r3, "conflict_with_blind": r3 != r1,
+                                                 "flag_for_bilingual_review": r3 != r1},
+                             "cost_usd": round(rng.uniform(0.0005, 0.003), 5)})
+        write_jsonl(ev / f"judge_{jm}.jsonl", rows)
+    for annot, fname in (("shahem", "human_eval_ar.jsonl"), ("ibrahim", "human_eval_ru.jsonl")):
+        rows = []
+        for direction in ("ar->ru", "ru->ar"):
+            for i in range(50):
+                a_is_direct = rng.random() < 0.5
+                sa, sb = ("nllb_direct", "nllb_pivot") if a_is_direct else ("nllb_pivot", "nllb_direct")
+                direct_label = "A" if a_is_direct else "B"
+                v = _verdict(rng, direct_label, 0.7)
+                row = {"id": f"flores_devtest_{i + 1:04d}", "item_set": "flores_devtest", "direction": direction,
+                       "annotator": annot, "system_A": sa, "system_B": sb, "verdict": v}
+                if v in ("A", "B"):
+                    row.update({"error_span": "mock span", "error_type": rng.choice(ERROR_TYPES),
+                                "severity": rng.choice(["major", "minor"]), "note": "mock note"})
+                rows.append(row)
+        write_jsonl(ev / fname, rows)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
@@ -112,4 +208,7 @@ if __name__ == "__main__":
     fl = flores_snapshot(a.out, rng)
     domain(a.out, rng, fl)
     predictions(a.out, rng, fl)
+    diag_items = diagnostic_sheet(a.out)
+    diag_predictions(a.out, rng, diag_items)
+    judges_and_humans(a.out, rng, diag_items)
     print("mock data written to", a.out)
