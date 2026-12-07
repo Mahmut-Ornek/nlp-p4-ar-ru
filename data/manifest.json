@@ -1,0 +1,144 @@
+{
+  "project": "COE025 P4 - Arabic <-> Russian MT",
+  "created_utc": "2026-12-07T15:13:23+00:00",
+  "git_commit": "fd75f42",
+  "seed": 20261207,
+  "language_varieties": {
+    "ar": "Modern Standard Arabic (arb_Arab)",
+    "ru": "Standard Russian (rus_Cyrl)",
+    "en": "English (eng_Latn), pivot reference only"
+  },
+  "usage_policy": {
+    "flores_dev": "prompt tuning, decoding choices, judge calibration ONLY",
+    "flores_devtest": "final held-out test; touched once per final system",
+    "domain_train": "LoRA training only",
+    "domain_dev": "LoRA early stopping",
+    "domain_test": "in-domain held-out test for the LoRA bonus"
+  },
+  "files": {
+    "flores_dev.jsonl": {
+      "rows": 997,
+      "documents": 281,
+      "sha256": "afa50c196a57c51903eed188e65fa21c29db576aab5144c4d910bbca29e7052f"
+    },
+    "flores_devtest.jsonl": {
+      "rows": 1012,
+      "documents": 281,
+      "sha256": "86ba750f63dfa0bcf6f9549e6927df46d553f692ed5fc6c025fd6d61b4e28c9b"
+    },
+    "domain_train.jsonl": {
+      "rows": 17485,
+      "documents": 423,
+      "sha256": "762bdcf23fd19ea4837773436a6ee76878dc14dfc926d80a3fbbdaec1f0c7547"
+    },
+    "domain_dev.jsonl": {
+      "rows": 1016,
+      "documents": 23,
+      "sha256": "25641fa60613c1959c4d75021c453a0fdf66487c100b13b4d3ee3646da0e3cfb"
+    },
+    "domain_test.jsonl": {
+      "rows": 991,
+      "documents": 22,
+      "sha256": "b620a38ee8c2707e7fa00310385ffce5b2068f9773b185172d776c667fa52d88"
+    }
+  },
+  "pipeline_stats": {
+    "domain": {
+      "source": "Helsinki-NLP/un_pc ar-ru (first 400000 rows)",
+      "doc_id_kind": "pseudo_contiguous_block",
+      "seed": 20261207,
+      "raw_rows": 400000,
+      "filters": {
+        "sanity_dropped": {
+          "length": 37410,
+          "ratio": 3500,
+          "script": 15938
+        }
+      },
+      "thresholds": {
+        "min_chars": 10,
+        "max_chars": 400,
+        "max_len_ratio": 2.5,
+        "min_script_share": 0.8
+      },
+      "after_sampling": 20006,
+      "flores_quarantined": 0,
+      "grouping": {
+        "exact_links": 1275,
+        "near_links": 1137,
+        "cross_doc_links": 1748,
+        "n_docs": 468,
+        "n_groups": 218
+      },
+      "exact_duplicate_pairs_dropped": 514,
+      "splits": {
+        "train": {
+          "rows": 17485,
+          "documents": 423,
+          "groups": 175
+        },
+        "dev": {
+          "rows": 1016,
+          "documents": 23,
+          "groups": 21
+        },
+        "test": {
+          "rows": 991,
+          "documents": 22,
+          "groups": 22
+        }
+      },
+      "cross_split_overlap": {
+        "train|dev": {
+          "exact": 0,
+          "near": 0,
+          "shared_doc_ids": 0
+        },
+        "train|test": {
+          "exact": 0,
+          "near": 0,
+          "shared_doc_ids": 0
+        },
+        "dev|test": {
+          "exact": 0,
+          "near": 0,
+          "shared_doc_ids": 0
+        }
+      },
+      "leakage_check_passed": true
+    },
+    "flores": {
+      "source": "openlanguagedata/flores_plus",
+      "hub_revision": "286d1e920e5ad8cf3a5bbbb5baac111d13d082de",
+      "configs": {
+        "ar": "arb_Arab",
+        "ru": "rus_Cyrl",
+        "en": "eng_Latn"
+      },
+      "splits": {
+        "dev": {
+          "rows": 997,
+          "documents": 281,
+          "flores_versions_in_rows": [
+            "1.0"
+          ]
+        },
+        "devtest": {
+          "rows": 1012,
+          "documents": 281,
+          "flores_versions_in_rows": [
+            "1.0"
+          ]
+        }
+      },
+      "dev_devtest_exact_overlap": 0
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "datasets": "5.2.0",
+    "sacrebleu": "2.4.3",
+    "datasketch": "2.0.0",
+    "numpy": "2.5.5"
+  }
+}
