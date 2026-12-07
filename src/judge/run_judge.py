@@ -122,7 +122,7 @@ def main(argv=None):
         except ProviderError as e:
             fails += 1
             print(f"  ! {it.id} {it.direction}: {e}")
-            if e.status in (401, 403) or "missing API key" in str(e) or fails >= 3:
+            if e.status in (401, 402, 403, 404, 410) or "missing API key" in str(e) or fails >= 3:
                 raise SystemExit("aborting: fix the provider error above, then re-run to resume")
             continue
         fails = 0

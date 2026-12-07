@@ -11,7 +11,7 @@ LLM Council, and reliability/calibration metrics defined in [CONTRACTS.md](../CO
 | `src/judge/prompts.py` | Single source of truth for chat-LLM prompts, Jev Choice/Noul schema, `PROMPT_VERSION`, and `PROMPT_FROZEN` gate |
 | `src/judge/providers/base.py` | Stdlib HTTP client (`urllib`), retry/backoff on `429`/`5xx`/`529`, RPM throttling, JSON parse fallback |
 | `src/judge/providers/jev.py` | **Jev** (`POST /v1/systemone`): `verdict` Choice + `ambiguous` Companion Noul + 8 quality Nouls + probability-thresholded `Review` abstention |
-| `src/judge/providers/llm.py` | **Council providers**: `gemini`, `groq`, `openai`, `anthropic`, `openrouter` (all stateless, `temperature=0`) |
+| `src/judge/providers/llm.py` | **Council providers**: `gemini`, `cohere`, `nvidia`, `sambanova`, `groq`, `openrouter`, `openai`, `anthropic` (all stateless, `temperature=0`) |
 | `src/judge/providers/mock.py` | Offline heuristic & random judges for zero-cost dry-runs and CI |
 | `src/judge/protocol.py` | Pure 3-round execution (Blind -> Swapped fresh call -> Reference revealed) + seeded per-item A/B assignment |
 | `src/judge/items.py` | Joins `data/<item_set>.jsonl` + `outputs/predictions/*.jsonl` under a single seeded permutation |

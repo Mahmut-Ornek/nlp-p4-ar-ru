@@ -9,7 +9,7 @@ from src.judge.protocol import ItemInput, ab_assignment, final_verdict, run_thre
 from src.judge.provider import JudgeProvider, JudgeRequest, JudgeResponse
 from src.judge.providers.base import ChatLLMJudge, ProviderError
 from src.judge.providers.jev import JevProvider, summarise_jev
-from src.judge.providers.llm import AnthropicJudge, GeminiJudge, OpenAICompatJudge
+from src.judge.providers.llm import AnthropicJudge, CohereJudge, GeminiJudge, OpenAICompatJudge
 from src.judge.reliability import abstention, cohen_kappa, fleiss_kappa, human_agreement, judge_agreement
 
 
@@ -143,6 +143,16 @@ def test_council_providers_http_mocked(monkeypatch):
     })
     ra = a.judge(JudgeRequest("s", "a", "b", "ar", "ru"))
     assert ra.verdict == "B" and ra.cost_usd > 0
+
+    # Cohere
+    monkeypatch.setenv("COHERE_API_KEY", "k")
+    c = CohereJudge()
+    monkeypatch.setattr(c, "post_json", lambda u, p, h: {
+        "message": {"role": "assistant", "content": [{"type": "text", "text": '{"verdict":"A","evidence":"clear"}'}]},
+        "meta": {"tokens": {"input_tokens": 320, "output_tokens": 45}},
+    })
+    rc = c.judge(JudgeRequest("s", "a", "b", "ar", "ru"))
+    assert rc.verdict == "A" and rc.cost_usd == 0.0
 
 
 # ---------------- 3-round protocol ----------------
