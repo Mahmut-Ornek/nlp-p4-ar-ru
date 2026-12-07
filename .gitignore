@@ -14,5 +14,9 @@ __pycache__/
 checkpoints/
 *.safetensors
 *.bin
+# judge raw audit logs & local tuning/human worksheets (may quote FLORES text)
+outputs/evals/judge_raw/
+outputs/judge_dev_candidates/
+outputs/human_sheets/
 *.md.bak
 outputs/evals/error_analysis_candidates.json
