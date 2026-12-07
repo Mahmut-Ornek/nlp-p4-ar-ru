@@ -1,0 +1,15 @@
+# secrets
+.env
+# FLORES+ terms: never commit its text. All generated data stays local.
+data/*.jsonl
+data/_stats/
+!data/manifest.json
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# model artefacts
+checkpoints/
+*.safetensors
+*.bin

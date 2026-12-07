@@ -1,0 +1,17 @@
+name: ci
+on: [pull_request, push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install sacrebleu==2.4.3 datasketch==2.0.0 pydantic numpy pandas pyarrow pytest
+      - run: python -m pytest -q
+      - name: validate committed outputs
+        run: |
+          shopt -s nullglob
+          f=(outputs/predictions/*.jsonl); [ ${#f[@]} -eq 0 ] || python -m scripts.validate prediction "${f[@]}"
+          f=(outputs/evals/judge_*.jsonl); [ ${#f[@]} -eq 0 ] || python -m scripts.validate judge "${f[@]}"
+          f=(outputs/evals/human_eval_*.jsonl); [ ${#f[@]} -eq 0 ] || python -m scripts.validate human "${f[@]}"

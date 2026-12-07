@@ -1,0 +1,12 @@
+# data + evaluation (everyone)
+datasets>=2.19
+huggingface_hub>=0.23
+pandas>=2.0
+pyarrow>=14
+numpy>=1.26
+sacrebleu==2.4.3        # pinned: signatures must match across machines
+sentencepiece>=0.2      # for spBLEU (sacrebleu tokenize="flores200")
+datasketch==2.0.0
+pydantic>=2.5
+python-dotenv>=1.0
+pytest>=8
