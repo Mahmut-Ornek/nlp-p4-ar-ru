@@ -1,0 +1,74 @@
+{
+  "created_utc": "20261208T103304Z",
+  "model": "facebook/nllb-200-distilled-600M+checkpoints/lora_domain",
+  "decoding": "beam4",
+  "max_gpu_frac": 0.6,
+  "batch_size": 16,
+  "fp16": false,
+  "max_new_tokens": 256,
+  "limit": null,
+  "seed": 20261207,
+  "hardware": {
+    "device": "cuda",
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "cuda": "12.4"
+  },
+  "latency_note": "per-sentence ms = CUDA-synchronised generate() time / batch size; pivot = both hops summed; model load and warm-up excluded",
+  "total_wall_s": 860.2,
+  "runs": [
+    {
+      "file": "nllb_lora_ar_ru_domain.jsonl",
+      "item_set": "domain_test",
+      "direction": "ar->ru",
+      "system": "nllb_lora",
+      "n": 991,
+      "wall_s": 234.9,
+      "latency_ms_mean": 224.2,
+      "latency_ms_median": 205.2,
+      "empty_outputs": 0,
+      "peak_vram_gb": 4.8
+    },
+    {
+      "file": "nllb_lora_ru_ar_domain.jsonl",
+      "item_set": "domain_test",
+      "direction": "ru->ar",
+      "system": "nllb_lora",
+      "n": 991,
+      "wall_s": 270.2,
+      "latency_ms_mean": 252.5,
+      "latency_ms_median": 239.1,
+      "empty_outputs": 0,
+      "peak_vram_gb": 4.8
+    },
+    {
+      "file": "nllb_lora_ar_ru.jsonl",
+      "item_set": "flores_devtest",
+      "direction": "ar->ru",
+      "system": "nllb_lora",
+      "n": 1012,
+      "wall_s": 164.7,
+      "latency_ms_mean": 162.5,
+      "latency_ms_median": 142.8,
+      "empty_outputs": 0,
+      "peak_vram_gb": 4.79
+    },
+    {
+      "file": "nllb_lora_ru_ar.jsonl",
+      "item_set": "flores_devtest",
+      "direction": "ru->ar",
+      "system": "nllb_lora",
+      "n": 1012,
+      "wall_s": 190.4,
+      "latency_ms_mean": 173.6,
+      "latency_ms_median": 156.7,
+      "empty_outputs": 0,
+      "peak_vram_gb": 4.8
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "created_utc": "20261208T101816Z",
+  "base_model": "facebook/nllb-200-distilled-600M",
+  "adapter_dir": "checkpoints\\lora_domain",
+  "train_data": "data/domain_train.jsonl (both directions)",
+  "early_stop_on": "data/domain_dev.jsonl loss",
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "out_proj"
+    ]
+  },
+  "trainable_params": 4718592,
+  "total_params": 619792384,
+  "lr": 0.0002,
+  "effective_batch": 16,
+  "max_len": 192,
+  "bf16_autocast": true,
+  "seed": 20261207,
+  "steps_done": 2186,
+  "planned_steps": 2186,
+  "best_dev_loss": 1.3551,
+  "train_minutes": 37.2,
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "peak_vram_gb": 4.79,
+  "history": [
+    {
+      "step": 0,
+      "dev_loss": 1.9264
+    },
+    {
+      "step": 300,
+      "dev_loss": 1.4248,
+      "elapsed_min": 7.5
+    },
+    {
+      "step": 600,
+      "dev_loss": 1.3937,
+      "elapsed_min": 12.1
+    },
+    {
+      "step": 900,
+      "dev_loss": 1.3779,
+      "elapsed_min": 16.5
+    },
+    {
+      "step": 1200,
+      "dev_loss": 1.37,
+      "elapsed_min": 21.0
+    },
+    {
+      "step": 1500,
+      "dev_loss": 1.3627,
+      "elapsed_min": 25.7
+    },
+    {
+      "step": 1800,
+      "dev_loss": 1.3558,
+      "elapsed_min": 30.6
+    },
+    {
+      "step": 2100,
+      "dev_loss": 1.3551,
+      "elapsed_min": 35.2
+    },
+    {
+      "step": 2186,
+      "dev_loss": 1.3551,
+      "elapsed_min": 37.2
+    }
+  ]
+}
