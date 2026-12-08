@@ -67,6 +67,7 @@ class NLLBTranslator:
     def _generate(self, batch: list[str], bos: int, decoding: str) -> tuple[list[str], list[float]]:
         enc = self.tok(batch, return_tensors="pt", padding=True, truncation=True,
                        max_length=512).to(self.device)
+        gen, oom = None, False
         try:
             self._sync()
             t0 = time.perf_counter()
@@ -75,10 +76,14 @@ class NLLBTranslator:
                                           max_new_tokens=self.max_new_tokens, **DECODING[decoding])
             self._sync()
         except self.torch.cuda.OutOfMemoryError:
-            del enc
-            self.torch.cuda.empty_cache()
             if len(batch) == 1:
                 raise
+            oom = True
+        if oom:
+            # Retry OUTSIDE the except block: while it is active, the exception's traceback keeps
+            # the failed forward pass's activations alive and the halves would OOM as well.
+            del enc
+            self.torch.cuda.empty_cache()
             mid = len(batch) // 2
             a, la = self._generate(batch[:mid], bos, decoding)
             b, lb = self._generate(batch[mid:], bos, decoding)

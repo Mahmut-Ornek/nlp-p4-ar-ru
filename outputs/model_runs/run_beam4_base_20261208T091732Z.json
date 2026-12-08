@@ -1,0 +1,74 @@
+{
+  "created_utc": "20261208T091732Z",
+  "model": "facebook/nllb-200-distilled-600M",
+  "decoding": "beam4",
+  "max_gpu_frac": 0.6,
+  "batch_size": 16,
+  "fp16": false,
+  "max_new_tokens": 256,
+  "limit": null,
+  "seed": 20261207,
+  "hardware": {
+    "device": "cuda",
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "cuda": "12.4"
+  },
+  "latency_note": "per-sentence ms = CUDA-synchronised generate() time / batch size; pivot = both hops summed; model load and warm-up excluded",
+  "total_wall_s": 1310.8,
+  "runs": [
+    {
+      "file": "nllb_direct_ar_ru_domain.jsonl",
+      "item_set": "domain_test",
+      "direction": "ar->ru",
+      "system": "nllb_direct",
+      "n": 991,
+      "wall_s": 264.8,
+      "latency_ms_mean": 245.9,
+      "latency_ms_median": 214.3,
+      "empty_outputs": 0,
+      "peak_vram_gb": 4.8
+    },
+    {
+      "file": "nllb_pivot_ar_ru_domain.jsonl",
+      "item_set": "domain_test",
+      "direction": "ar->ru",
+      "system": "nllb_pivot",
+      "n": 991,
+      "wall_s": 410.3,
+      "latency_ms_mean": 401.6,
+      "latency_ms_median": 371.4,
+      "empty_outputs": 0,
+      "peak_vram_gb": 4.79
+    },
+    {
+      "file": "nllb_direct_ru_ar_domain.jsonl",
+      "item_set": "domain_test",
+      "direction": "ru->ar",
+      "system": "nllb_direct",
+      "n": 991,
+      "wall_s": 250.4,
+      "latency_ms_mean": 239.6,
+      "latency_ms_median": 242.5,
+      "empty_outputs": 0,
+      "peak_vram_gb": 4.8
+    },
+    {
+      "file": "nllb_pivot_ru_ar_domain.jsonl",
+      "item_set": "domain_test",
+      "direction": "ru->ar",
+      "system": "nllb_pivot",
+      "n": 991,
+      "wall_s": 385.2,
+      "latency_ms_mean": 388.2,
+      "latency_ms_median": 383.5,
+      "empty_outputs": 0,
+      "peak_vram_gb": 4.78
+    }
+  ]
+}
