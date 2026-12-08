@@ -57,3 +57,17 @@ def test_records_follow_contract_and_omit_flores_text():
     assert "source" not in rows[0] and "reference" not in rows[0]
     with pytest.raises(ValidationError):  # pivot system without pivot_en
         build_records(ITEMS, "ar->ru", "nllb_pivot", "m", "beam4", ["x"], [1.0], None)
+
+
+def test_lora_pairs_are_bidirectional_and_batches_cover_each_example_once():
+    import random
+
+    from src.models.train_lora import bidirectional_pairs, length_grouped_batches
+    rows = [{"ar": "أ", "ru": "а"}, {"ar": "ب", "ru": "б"}, {"ar": " ", "ru": "пусто"}]
+    pairs = bidirectional_pairs(rows)
+    assert pairs == [("ar", "ru", "أ", "а"), ("ru", "ar", "а", "أ"),
+                     ("ar", "ru", "ب", "б"), ("ru", "ar", "б", "ب")]   # blank row dropped
+    feats = [([1] * n, [2] * n) for n in range(1, 101)]
+    batches = length_grouped_batches(feats, 16, random.Random(0), pool=3)
+    flat = sorted(i for b in batches for i in b)
+    assert flat == list(range(100)) and all(len(b) <= 16 for b in batches)
