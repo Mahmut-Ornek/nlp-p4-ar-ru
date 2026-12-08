@@ -13,7 +13,7 @@ import re
 from typing import Optional
 
 PROMPT_VERSION = "v1"
-PROMPT_FROZEN = False
+PROMPT_FROZEN = True
 
 LANG_NAMES = {"ar": "Arabic (Modern Standard Arabic)", "ru": "Russian", "en": "English"}
 VERDICTS = ("A", "B", "Tie", "Review")

@@ -7,8 +7,8 @@ Output file names follow CONTRACTS.md:  jev -> judge_jev.jsonl,  others -> judge
 """
 from src.judge.provider import JudgeProvider
 
-PROVIDER_KEYS = ("jev", "gemini", "cohere", "nvidia", "sambanova", "groq", "openrouter", "openai", "anthropic",
-                 "mock", "mock_random")
+PROVIDER_KEYS = ("jev", "gemini", "qwen", "cohere", "nvidia", "sambanova", "groq", "openrouter",
+                 "openai", "anthropic", "mock", "mock_random")
 
 
 def make_provider(key: str, model: str | None = None) -> JudgeProvider:
@@ -18,6 +18,9 @@ def make_provider(key: str, model: str | None = None) -> JudgeProvider:
     if key == "gemini":
         from src.judge.providers.llm import GeminiJudge
         return GeminiJudge(model)
+    if key == "qwen":
+        from src.judge.providers.qwen_local import QwenLocalJudge
+        return QwenLocalJudge(model)
     if key == "cohere":
         from src.judge.providers.llm import CohereJudge
         return CohereJudge(model)
