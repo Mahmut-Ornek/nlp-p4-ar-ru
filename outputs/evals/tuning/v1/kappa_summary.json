@@ -150,11 +150,309 @@
         ],
         "sanity_pick_intact_rate": 0.8
       }
+    },
+    "jev_dev_heavy_vs_dev_light": {
+      "ALL": {
+        "n": 10,
+        "position_consistency": 1.0,
+        "review_rate_round1": 0.0,
+        "blind_vs_ref_conflict_rate": 0.0,
+        "flagged_for_bilingual_review": 0,
+        "parse_errors": 0,
+        "cost_usd": 0.001284,
+        "win_counts_final": {
+          "dev_light": 10
+        },
+        "win_counts_round3": {
+          "dev_light": 10
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "jev:jev-1.14.0"
+        ]
+      },
+      "flores_dev|ar->ru": {
+        "n": 5,
+        "position_consistency": 1.0,
+        "review_rate_round1": 0.0,
+        "blind_vs_ref_conflict_rate": 0.0,
+        "flagged_for_bilingual_review": 0,
+        "parse_errors": 0,
+        "cost_usd": 0.000651,
+        "win_counts_final": {
+          "dev_light": 5
+        },
+        "win_counts_round3": {
+          "dev_light": 5
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "jev:jev-1.14.0"
+        ]
+      },
+      "flores_dev|ru->ar": {
+        "n": 5,
+        "position_consistency": 1.0,
+        "review_rate_round1": 0.0,
+        "blind_vs_ref_conflict_rate": 0.0,
+        "flagged_for_bilingual_review": 0,
+        "parse_errors": 0,
+        "cost_usd": 0.000633,
+        "win_counts_final": {
+          "dev_light": 5
+        },
+        "win_counts_round3": {
+          "dev_light": 5
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "jev:jev-1.14.0"
+        ]
+      }
+    },
+    "jev_sanity": {
+      "ALL": {
+        "n": 30,
+        "position_consistency": 0.9667,
+        "review_rate_round1": 0.0,
+        "blind_vs_ref_conflict_rate": 0.0,
+        "flagged_for_bilingual_review": 1,
+        "parse_errors": 0,
+        "cost_usd": 0.003829,
+        "win_counts_final": {
+          "dev_light": 29,
+          "Review": 1
+        },
+        "win_counts_round3": {
+          "dev_light": 30
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "jev:jev-1.14.0"
+        ],
+        "sanity_pick_intact_rate": 0.9667
+      },
+      "flores_dev|ar->ru": {
+        "n": 15,
+        "position_consistency": 1.0,
+        "review_rate_round1": 0.0,
+        "blind_vs_ref_conflict_rate": 0.0,
+        "flagged_for_bilingual_review": 0,
+        "parse_errors": 0,
+        "cost_usd": 0.001928,
+        "win_counts_final": {
+          "dev_light": 15
+        },
+        "win_counts_round3": {
+          "dev_light": 15
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "jev:jev-1.14.0"
+        ],
+        "sanity_pick_intact_rate": 1.0
+      },
+      "flores_dev|ru->ar": {
+        "n": 15,
+        "position_consistency": 0.9333,
+        "review_rate_round1": 0.0,
+        "blind_vs_ref_conflict_rate": 0.0,
+        "flagged_for_bilingual_review": 1,
+        "parse_errors": 0,
+        "cost_usd": 0.001901,
+        "win_counts_final": {
+          "dev_light": 14,
+          "Review": 1
+        },
+        "win_counts_round3": {
+          "dev_light": 15
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "jev:jev-1.14.0"
+        ],
+        "sanity_pick_intact_rate": 0.9333
+      }
     }
   },
   "judge_agreement": {
     "pairwise_cohen": {
       "gemini_dev_heavy_vs_dev_light~gemini_sanity": {
+        "ALL": {
+          "round1": {
+            "n": 0,
+            "kappa": null,
+            "agreement": null
+          },
+          "final": {
+            "n": 0,
+            "kappa": null,
+            "agreement": null
+          },
+          "round3": {
+            "n": 0,
+            "kappa": null,
+            "agreement": null
+          }
+        }
+      },
+      "gemini_dev_heavy_vs_dev_light~jev_dev_heavy_vs_dev_light": {
+        "ALL": {
+          "round1": {
+            "n": 10,
+            "kappa": 1.0,
+            "agreement": 1.0
+          },
+          "final": {
+            "n": 10,
+            "kappa": 0.0,
+            "agreement": 0.9
+          },
+          "round3": {
+            "n": 10,
+            "kappa": 1.0,
+            "agreement": 1.0
+          }
+        },
+        "flores_dev|ar->ru": {
+          "round1": {
+            "n": 5,
+            "kappa": 1.0,
+            "agreement": 1.0
+          },
+          "final": {
+            "n": 5,
+            "kappa": 0.0,
+            "agreement": 0.8
+          },
+          "round3": {
+            "n": 5,
+            "kappa": 1.0,
+            "agreement": 1.0
+          }
+        },
+        "flores_dev|ru->ar": {
+          "round1": {
+            "n": 5,
+            "kappa": 1.0,
+            "agreement": 1.0
+          },
+          "final": {
+            "n": 5,
+            "kappa": 1.0,
+            "agreement": 1.0
+          },
+          "round3": {
+            "n": 5,
+            "kappa": 1.0,
+            "agreement": 1.0
+          }
+        }
+      },
+      "gemini_dev_heavy_vs_dev_light~jev_sanity": {
+        "ALL": {
+          "round1": {
+            "n": 0,
+            "kappa": null,
+            "agreement": null
+          },
+          "final": {
+            "n": 0,
+            "kappa": null,
+            "agreement": null
+          },
+          "round3": {
+            "n": 0,
+            "kappa": null,
+            "agreement": null
+          }
+        }
+      },
+      "gemini_sanity~jev_dev_heavy_vs_dev_light": {
+        "ALL": {
+          "round1": {
+            "n": 0,
+            "kappa": null,
+            "agreement": null
+          },
+          "final": {
+            "n": 0,
+            "kappa": null,
+            "agreement": null
+          },
+          "round3": {
+            "n": 0,
+            "kappa": null,
+            "agreement": null
+          }
+        }
+      },
+      "gemini_sanity~jev_sanity": {
+        "ALL": {
+          "round1": {
+            "n": 30,
+            "kappa": 0.0,
+            "agreement": 0.8333
+          },
+          "final": {
+            "n": 30,
+            "kappa": 0.1489,
+            "agreement": 0.7333
+          },
+          "round3": {
+            "n": 30,
+            "kappa": 0.0,
+            "agreement": 0.9
+          }
+        },
+        "flores_dev|ar->ru": {
+          "round1": {
+            "n": 15,
+            "kappa": 0.0,
+            "agreement": 0.6667
+          },
+          "final": {
+            "n": 15,
+            "kappa": 0.0,
+            "agreement": 0.6
+          },
+          "round3": {
+            "n": 15,
+            "kappa": 0.0,
+            "agreement": 0.8
+          }
+        },
+        "flores_dev|ru->ar": {
+          "round1": {
+            "n": 15,
+            "kappa": 1.0,
+            "agreement": 1.0
+          },
+          "final": {
+            "n": 15,
+            "kappa": 0.4444,
+            "agreement": 0.8667
+          },
+          "round3": {
+            "n": 15,
+            "kappa": 1.0,
+            "agreement": 1.0
+          }
+        }
+      },
+      "jev_dev_heavy_vs_dev_light~jev_sanity": {
         "ALL": {
           "round1": {
             "n": 0,
@@ -180,6 +478,126 @@
         "by_group": {},
         "by_diagnostic_category": {},
         "examples": []
+      },
+      "gemini_dev_heavy_vs_dev_light~jev_dev_heavy_vs_dev_light": {
+        "n": 1,
+        "by_group": {
+          "flores_dev|ar->ru": 1
+        },
+        "by_diagnostic_category": {},
+        "examples": [
+          {
+            "item_set": "flores_dev",
+            "direction": "ar->ru",
+            "id": "flores_dev_0834",
+            "gemini_dev_heavy_vs_dev_light": "Review",
+            "jev_dev_heavy_vs_dev_light": "dev_light"
+          }
+        ]
+      },
+      "gemini_dev_heavy_vs_dev_light~jev_sanity": {
+        "n": 0,
+        "by_group": {},
+        "by_diagnostic_category": {},
+        "examples": []
+      },
+      "gemini_sanity~jev_dev_heavy_vs_dev_light": {
+        "n": 0,
+        "by_group": {},
+        "by_diagnostic_category": {},
+        "examples": []
+      },
+      "gemini_sanity~jev_sanity": {
+        "n": 8,
+        "by_group": {
+          "flores_dev|ar->ru": 6,
+          "flores_dev|ru->ar": 2
+        },
+        "by_diagnostic_category": {},
+        "examples": [
+          {
+            "item_set": "flores_dev",
+            "direction": "ar->ru",
+            "id": "flores_dev_0739",
+            "gemini_sanity": "Review",
+            "jev_sanity": "dev_light"
+          },
+          {
+            "item_set": "flores_dev",
+            "direction": "ar->ru",
+            "id": "flores_dev_0746",
+            "gemini_sanity": "Review",
+            "jev_sanity": "dev_light"
+          },
+          {
+            "item_set": "flores_dev",
+            "direction": "ar->ru",
+            "id": "flores_dev_0766",
+            "gemini_sanity": "Review",
+            "jev_sanity": "dev_light"
+          },
+          {
+            "item_set": "flores_dev",
+            "direction": "ar->ru",
+            "id": "flores_dev_0816",
+            "gemini_sanity": "Review",
+            "jev_sanity": "dev_light"
+          },
+          {
+            "item_set": "flores_dev",
+            "direction": "ar->ru",
+            "id": "flores_dev_0866",
+            "gemini_sanity": "Review",
+            "jev_sanity": "dev_light"
+          },
+          {
+            "item_set": "flores_dev",
+            "direction": "ar->ru",
+            "id": "flores_dev_0958",
+            "gemini_sanity": "Review",
+            "jev_sanity": "dev_light"
+          },
+          {
+            "item_set": "flores_dev",
+            "direction": "ru->ar",
+            "id": "flores_dev_0222",
+            "gemini_sanity": "Review",
+            "jev_sanity": "dev_light"
+          },
+          {
+            "item_set": "flores_dev",
+            "direction": "ru->ar",
+            "id": "flores_dev_0746",
+            "gemini_sanity": "Review",
+            "jev_sanity": "dev_light"
+          }
+        ]
+      },
+      "jev_dev_heavy_vs_dev_light~jev_sanity": {
+        "n": 0,
+        "by_group": {},
+        "by_diagnostic_category": {},
+        "examples": []
+      }
+    },
+    "fleiss_all_judges": {
+      "judges": [
+        "gemini_dev_heavy_vs_dev_light",
+        "gemini_sanity",
+        "jev_dev_heavy_vs_dev_light",
+        "jev_sanity"
+      ],
+      "round1": {
+        "n": 0,
+        "kappa": null
+      },
+      "final": {
+        "n": 0,
+        "kappa": null
+      },
+      "round3": {
+        "n": 0,
+        "kappa": null
       }
     }
   },

@@ -154,6 +154,13 @@ def test_council_providers_http_mocked(monkeypatch):
     rc = c.judge(JudgeRequest("s", "a", "b", "ar", "ru"))
     assert rc.verdict == "A" and rc.cost_usd == 0.0
 
+    # Qwen local (lazy torch/transformers, tested via _complete stub)
+    from src.judge.providers import make_provider, output_name
+    q = make_provider("qwen")
+    monkeypatch.setattr(q, "_complete", lambda s, u: ('{"verdict":"B","evidence":"keeps gender"}', 250, 40))
+    rq = q.judge(JudgeRequest("s", "a", "b", "ar", "ru"))
+    assert rq.verdict == "B" and rq.cost_usd == 0.0 and output_name("qwen") == "judge_council_qwen.jsonl"
+
 
 # ---------------- 3-round protocol ----------------
 def _item():

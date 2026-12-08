@@ -12,6 +12,7 @@ LLM Council, and reliability/calibration metrics defined in [CONTRACTS.md](../CO
 | `src/judge/providers/base.py` | Stdlib HTTP client (`urllib`), retry/backoff on `429`/`5xx`/`529`, RPM throttling, JSON parse fallback |
 | `src/judge/providers/jev.py` | **Jev** (`POST /v1/systemone`): `verdict` Choice + `ambiguous` Companion Noul + 8 quality Nouls + probability-thresholded `Review` abstention |
 | `src/judge/providers/llm.py` | **Council providers**: `gemini`, `cohere`, `nvidia`, `sambanova`, `groq`, `openrouter`, `openai`, `anthropic` (all stateless, `temperature=0`) |
+| `src/judge/providers/qwen_local.py` | **Open-weights council judge (`qwen`)**: `Qwen/Qwen2.5-7B-Instruct` (4-bit NF4 on Colab T4, `$0`, no API key); notebook at `src/judge/colab_qwen_judge.ipynb` |
 | `src/judge/providers/mock.py` | Offline heuristic & random judges for zero-cost dry-runs and CI |
 | `src/judge/protocol.py` | Pure 3-round execution (Blind -> Swapped fresh call -> Reference revealed) + seeded per-item A/B assignment |
 | `src/judge/items.py` | Joins `data/<item_set>.jsonl` + `outputs/predictions/*.jsonl` under a single seeded permutation |
