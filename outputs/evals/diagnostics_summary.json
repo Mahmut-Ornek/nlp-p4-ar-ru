@@ -1,0 +1,1014 @@
+{
+  "suite": {
+    "items": 46,
+    "pairs": 23,
+    "categories": {
+      "polarity_flip": 8,
+      "role_swap": 10,
+      "gender_pivot_trap": 10,
+      "script_entity": 6,
+      "ambiguity_no_context": 6,
+      "ambiguity_with_context": 6
+    }
+  },
+  "group_map": {
+    "polarity_flip": "polarity_flip",
+    "role_swap": "role_swap",
+    "gender_pivot_trap": "gender_script_pivot",
+    "script_entity": "gender_script_pivot",
+    "ambiguity_no_context": "ambiguity_review",
+    "ambiguity_with_context": "ambiguity_review"
+  },
+  "systems": [
+    "nllb_direct",
+    "nllb_pivot",
+    "nllb_lora"
+  ],
+  "missing_predictions": {},
+  "mt": {
+    "ar->ru": {
+      "nllb_direct": {
+        "polarity_flip": {
+          "items": {
+            "pass": 8,
+            "scored": 8,
+            "rate": 1.0
+          },
+          "methods": {
+            "markers": 8
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 4,
+            "rate": 1.0
+          }
+        },
+        "cat:polarity_flip": {
+          "items": {
+            "pass": 8,
+            "scored": 8,
+            "rate": 1.0
+          },
+          "methods": {
+            "markers": 8
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 4,
+            "rate": 1.0
+          }
+        },
+        "role_swap": {
+          "items": {
+            "pass": 9,
+            "scored": 10,
+            "rate": 0.9
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 5,
+            "rate": 0.8
+          }
+        },
+        "cat:role_swap": {
+          "items": {
+            "pass": 9,
+            "scored": 10,
+            "rate": 0.9
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 5,
+            "rate": 0.8
+          }
+        },
+        "gender_script_pivot": {
+          "items": {
+            "pass": 8,
+            "scored": 16,
+            "rate": 0.5
+          },
+          "methods": {
+            "markers": 16
+          },
+          "pairs": {
+            "pass": 2,
+            "scored": 8,
+            "rate": 0.25
+          }
+        },
+        "cat:gender_pivot_trap": {
+          "items": {
+            "pass": 7,
+            "scored": 10,
+            "rate": 0.7
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 2,
+            "scored": 5,
+            "rate": 0.4
+          }
+        },
+        "cat:script_entity": {
+          "items": {
+            "pass": 1,
+            "scored": 6,
+            "rate": 0.1667
+          },
+          "methods": {
+            "markers": 6
+          },
+          "pairs": {
+            "pass": 0,
+            "scored": 3,
+            "rate": 0.0
+          }
+        },
+        "ambiguity_review": {
+          "items": {
+            "pass": 1,
+            "scored": 3,
+            "rate": 0.3333
+          },
+          "methods": {
+            "markers": 3,
+            "judge_only": 3
+          }
+        },
+        "cat:ambiguity_no_context": {
+          "items": {
+            "pass": 0,
+            "scored": 0,
+            "rate": null
+          },
+          "methods": {
+            "judge_only": 3
+          }
+        },
+        "cat:ambiguity_with_context": {
+          "items": {
+            "pass": 1,
+            "scored": 3,
+            "rate": 0.3333
+          },
+          "methods": {
+            "markers": 3
+          }
+        }
+      },
+      "nllb_pivot": {
+        "polarity_flip": {
+          "items": {
+            "pass": 8,
+            "scored": 8,
+            "rate": 1.0
+          },
+          "methods": {
+            "markers": 8
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 4,
+            "rate": 1.0
+          }
+        },
+        "cat:polarity_flip": {
+          "items": {
+            "pass": 8,
+            "scored": 8,
+            "rate": 1.0
+          },
+          "methods": {
+            "markers": 8
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 4,
+            "rate": 1.0
+          }
+        },
+        "role_swap": {
+          "items": {
+            "pass": 9,
+            "scored": 10,
+            "rate": 0.9
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 5,
+            "rate": 0.8
+          }
+        },
+        "cat:role_swap": {
+          "items": {
+            "pass": 9,
+            "scored": 10,
+            "rate": 0.9
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 5,
+            "rate": 0.8
+          }
+        },
+        "gender_script_pivot": {
+          "items": {
+            "pass": 9,
+            "scored": 16,
+            "rate": 0.5625
+          },
+          "methods": {
+            "markers": 16
+          },
+          "pairs": {
+            "pass": 2,
+            "scored": 8,
+            "rate": 0.25
+          }
+        },
+        "cat:gender_pivot_trap": {
+          "items": {
+            "pass": 6,
+            "scored": 10,
+            "rate": 0.6
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 1,
+            "scored": 5,
+            "rate": 0.2
+          }
+        },
+        "cat:script_entity": {
+          "items": {
+            "pass": 3,
+            "scored": 6,
+            "rate": 0.5
+          },
+          "methods": {
+            "markers": 6
+          },
+          "pairs": {
+            "pass": 1,
+            "scored": 3,
+            "rate": 0.3333
+          }
+        },
+        "ambiguity_review": {
+          "items": {
+            "pass": 1,
+            "scored": 3,
+            "rate": 0.3333
+          },
+          "methods": {
+            "markers": 3,
+            "judge_only": 3
+          }
+        },
+        "cat:ambiguity_no_context": {
+          "items": {
+            "pass": 0,
+            "scored": 0,
+            "rate": null
+          },
+          "methods": {
+            "judge_only": 3
+          }
+        },
+        "cat:ambiguity_with_context": {
+          "items": {
+            "pass": 1,
+            "scored": 3,
+            "rate": 0.3333
+          },
+          "methods": {
+            "markers": 3
+          }
+        }
+      },
+      "nllb_lora": {
+        "polarity_flip": {
+          "items": {
+            "pass": 8,
+            "scored": 8,
+            "rate": 1.0
+          },
+          "methods": {
+            "markers": 8
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 4,
+            "rate": 1.0
+          }
+        },
+        "cat:polarity_flip": {
+          "items": {
+            "pass": 8,
+            "scored": 8,
+            "rate": 1.0
+          },
+          "methods": {
+            "markers": 8
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 4,
+            "rate": 1.0
+          }
+        },
+        "role_swap": {
+          "items": {
+            "pass": 9,
+            "scored": 10,
+            "rate": 0.9
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 5,
+            "rate": 0.8
+          }
+        },
+        "cat:role_swap": {
+          "items": {
+            "pass": 9,
+            "scored": 10,
+            "rate": 0.9
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 5,
+            "rate": 0.8
+          }
+        },
+        "gender_script_pivot": {
+          "items": {
+            "pass": 7,
+            "scored": 16,
+            "rate": 0.4375
+          },
+          "methods": {
+            "markers": 16
+          },
+          "pairs": {
+            "pass": 1,
+            "scored": 8,
+            "rate": 0.125
+          }
+        },
+        "cat:gender_pivot_trap": {
+          "items": {
+            "pass": 6,
+            "scored": 10,
+            "rate": 0.6
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 1,
+            "scored": 5,
+            "rate": 0.2
+          }
+        },
+        "cat:script_entity": {
+          "items": {
+            "pass": 1,
+            "scored": 6,
+            "rate": 0.1667
+          },
+          "methods": {
+            "markers": 6
+          },
+          "pairs": {
+            "pass": 0,
+            "scored": 3,
+            "rate": 0.0
+          }
+        },
+        "ambiguity_review": {
+          "items": {
+            "pass": 2,
+            "scored": 3,
+            "rate": 0.6667
+          },
+          "methods": {
+            "markers": 3,
+            "judge_only": 3
+          }
+        },
+        "cat:ambiguity_no_context": {
+          "items": {
+            "pass": 0,
+            "scored": 0,
+            "rate": null
+          },
+          "methods": {
+            "judge_only": 3
+          }
+        },
+        "cat:ambiguity_with_context": {
+          "items": {
+            "pass": 2,
+            "scored": 3,
+            "rate": 0.6667
+          },
+          "methods": {
+            "markers": 3
+          }
+        }
+      }
+    },
+    "ru->ar": {
+      "nllb_direct": {
+        "polarity_flip": {
+          "items": {
+            "pass": 8,
+            "scored": 8,
+            "rate": 1.0
+          },
+          "methods": {
+            "markers": 8
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 4,
+            "rate": 1.0
+          }
+        },
+        "cat:polarity_flip": {
+          "items": {
+            "pass": 8,
+            "scored": 8,
+            "rate": 1.0
+          },
+          "methods": {
+            "markers": 8
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 4,
+            "rate": 1.0
+          }
+        },
+        "role_swap": {
+          "items": {
+            "pass": 9,
+            "scored": 10,
+            "rate": 0.9
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 5,
+            "rate": 0.8
+          }
+        },
+        "cat:role_swap": {
+          "items": {
+            "pass": 9,
+            "scored": 10,
+            "rate": 0.9
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 5,
+            "rate": 0.8
+          }
+        },
+        "gender_script_pivot": {
+          "items": {
+            "pass": 8,
+            "scored": 16,
+            "rate": 0.5
+          },
+          "methods": {
+            "markers": 16
+          },
+          "pairs": {
+            "pass": 2,
+            "scored": 8,
+            "rate": 0.25
+          }
+        },
+        "cat:gender_pivot_trap": {
+          "items": {
+            "pass": 7,
+            "scored": 10,
+            "rate": 0.7
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 2,
+            "scored": 5,
+            "rate": 0.4
+          }
+        },
+        "cat:script_entity": {
+          "items": {
+            "pass": 1,
+            "scored": 6,
+            "rate": 0.1667
+          },
+          "methods": {
+            "markers": 6
+          },
+          "pairs": {
+            "pass": 0,
+            "scored": 3,
+            "rate": 0.0
+          }
+        },
+        "ambiguity_review": {
+          "items": {
+            "pass": 2,
+            "scored": 3,
+            "rate": 0.6667
+          },
+          "methods": {
+            "markers": 3,
+            "judge_only": 3
+          }
+        },
+        "cat:ambiguity_no_context": {
+          "items": {
+            "pass": 0,
+            "scored": 0,
+            "rate": null
+          },
+          "methods": {
+            "judge_only": 3
+          }
+        },
+        "cat:ambiguity_with_context": {
+          "items": {
+            "pass": 2,
+            "scored": 3,
+            "rate": 0.6667
+          },
+          "methods": {
+            "markers": 3
+          }
+        }
+      },
+      "nllb_pivot": {
+        "polarity_flip": {
+          "items": {
+            "pass": 8,
+            "scored": 8,
+            "rate": 1.0
+          },
+          "methods": {
+            "markers": 8
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 4,
+            "rate": 1.0
+          }
+        },
+        "cat:polarity_flip": {
+          "items": {
+            "pass": 8,
+            "scored": 8,
+            "rate": 1.0
+          },
+          "methods": {
+            "markers": 8
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 4,
+            "rate": 1.0
+          }
+        },
+        "role_swap": {
+          "items": {
+            "pass": 8,
+            "scored": 10,
+            "rate": 0.8
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 5,
+            "rate": 0.8
+          }
+        },
+        "cat:role_swap": {
+          "items": {
+            "pass": 8,
+            "scored": 10,
+            "rate": 0.8
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 5,
+            "rate": 0.8
+          }
+        },
+        "gender_script_pivot": {
+          "items": {
+            "pass": 9,
+            "scored": 16,
+            "rate": 0.5625
+          },
+          "methods": {
+            "markers": 16
+          },
+          "pairs": {
+            "pass": 1,
+            "scored": 8,
+            "rate": 0.125
+          }
+        },
+        "cat:gender_pivot_trap": {
+          "items": {
+            "pass": 5,
+            "scored": 10,
+            "rate": 0.5
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 0,
+            "scored": 5,
+            "rate": 0.0
+          }
+        },
+        "cat:script_entity": {
+          "items": {
+            "pass": 4,
+            "scored": 6,
+            "rate": 0.6667
+          },
+          "methods": {
+            "markers": 6
+          },
+          "pairs": {
+            "pass": 1,
+            "scored": 3,
+            "rate": 0.3333
+          }
+        },
+        "ambiguity_review": {
+          "items": {
+            "pass": 2,
+            "scored": 3,
+            "rate": 0.6667
+          },
+          "methods": {
+            "markers": 3,
+            "judge_only": 3
+          }
+        },
+        "cat:ambiguity_no_context": {
+          "items": {
+            "pass": 0,
+            "scored": 0,
+            "rate": null
+          },
+          "methods": {
+            "judge_only": 3
+          }
+        },
+        "cat:ambiguity_with_context": {
+          "items": {
+            "pass": 2,
+            "scored": 3,
+            "rate": 0.6667
+          },
+          "methods": {
+            "markers": 3
+          }
+        }
+      },
+      "nllb_lora": {
+        "polarity_flip": {
+          "items": {
+            "pass": 8,
+            "scored": 8,
+            "rate": 1.0
+          },
+          "methods": {
+            "markers": 8
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 4,
+            "rate": 1.0
+          }
+        },
+        "cat:polarity_flip": {
+          "items": {
+            "pass": 8,
+            "scored": 8,
+            "rate": 1.0
+          },
+          "methods": {
+            "markers": 8
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 4,
+            "rate": 1.0
+          }
+        },
+        "role_swap": {
+          "items": {
+            "pass": 9,
+            "scored": 10,
+            "rate": 0.9
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 5,
+            "rate": 0.8
+          }
+        },
+        "cat:role_swap": {
+          "items": {
+            "pass": 9,
+            "scored": 10,
+            "rate": 0.9
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 4,
+            "scored": 5,
+            "rate": 0.8
+          }
+        },
+        "gender_script_pivot": {
+          "items": {
+            "pass": 9,
+            "scored": 16,
+            "rate": 0.5625
+          },
+          "methods": {
+            "markers": 16
+          },
+          "pairs": {
+            "pass": 3,
+            "scored": 8,
+            "rate": 0.375
+          }
+        },
+        "cat:gender_pivot_trap": {
+          "items": {
+            "pass": 8,
+            "scored": 10,
+            "rate": 0.8
+          },
+          "methods": {
+            "markers": 10
+          },
+          "pairs": {
+            "pass": 3,
+            "scored": 5,
+            "rate": 0.6
+          }
+        },
+        "cat:script_entity": {
+          "items": {
+            "pass": 1,
+            "scored": 6,
+            "rate": 0.1667
+          },
+          "methods": {
+            "markers": 6
+          },
+          "pairs": {
+            "pass": 0,
+            "scored": 3,
+            "rate": 0.0
+          }
+        },
+        "ambiguity_review": {
+          "items": {
+            "pass": 2,
+            "scored": 3,
+            "rate": 0.6667
+          },
+          "methods": {
+            "markers": 3,
+            "judge_only": 3
+          }
+        },
+        "cat:ambiguity_no_context": {
+          "items": {
+            "pass": 0,
+            "scored": 0,
+            "rate": null
+          },
+          "methods": {
+            "judge_only": 3
+          }
+        },
+        "cat:ambiguity_with_context": {
+          "items": {
+            "pass": 2,
+            "scored": 3,
+            "rate": 0.6667
+          },
+          "methods": {
+            "markers": 3
+          }
+        }
+      }
+    }
+  },
+  "bleu_pick": {
+    "ar->ru": {
+      "clear_n": 3,
+      "bleu_pick_acc": 0.3333,
+      "systems": [
+        "nllb_direct",
+        "nllb_pivot"
+      ]
+    },
+    "ru->ar": {
+      "clear_n": 6,
+      "bleu_pick_acc": 0.8333,
+      "systems": [
+        "nllb_direct",
+        "nllb_pivot"
+      ]
+    }
+  },
+  "judges": {
+    "gemini:gemini-3.5-flash-lite": {
+      "ar->ru": {
+        "clear_cases": {
+          "n": 3,
+          "bleu_pick_acc": 0.3333,
+          "r1_acc": 0.6667,
+          "r3_acc": 1.0,
+          "r1_review_rate": 0.0
+        },
+        "ambiguity_no_context": {
+          "n": 3,
+          "r1_review_rate": 0.0,
+          "r1_review_or_tie_rate": 0.3333,
+          "r3_review_rate": 0.0
+        },
+        "ambiguity_with_context": {
+          "n": 3,
+          "r1_decisive_rate": 0.6667,
+          "r1_acc_on_clear": null,
+          "clear_n": 0
+        }
+      },
+      "ru->ar": {
+        "clear_cases": {
+          "n": 6,
+          "bleu_pick_acc": 0.8333,
+          "r1_acc": 0.8333,
+          "r3_acc": 0.8333,
+          "r1_review_rate": 0.0
+        },
+        "ambiguity_no_context": {
+          "n": 3,
+          "r1_review_rate": 0.0,
+          "r1_review_or_tie_rate": 0.6667,
+          "r3_review_rate": 0.0
+        },
+        "ambiguity_with_context": {
+          "n": 3,
+          "r1_decisive_rate": 0.6667,
+          "r1_acc_on_clear": null,
+          "clear_n": 0
+        }
+      }
+    },
+    "jev:jev-1.14.0": {
+      "ar->ru": {
+        "clear_cases": {
+          "n": 3,
+          "bleu_pick_acc": 0.3333,
+          "r1_acc": 0.6667,
+          "r3_acc": 1.0,
+          "r1_review_rate": 0.3333
+        },
+        "ambiguity_no_context": {
+          "n": 3,
+          "r1_review_rate": 0.0,
+          "r1_review_or_tie_rate": 0.3333,
+          "r3_review_rate": 0.3333
+        },
+        "ambiguity_with_context": {
+          "n": 3,
+          "r1_decisive_rate": 0.3333,
+          "r1_acc_on_clear": null,
+          "clear_n": 0
+        }
+      },
+      "ru->ar": {
+        "clear_cases": {
+          "n": 6,
+          "bleu_pick_acc": 0.8333,
+          "r1_acc": 0.8333,
+          "r3_acc": 1.0,
+          "r1_review_rate": 0.1667
+        },
+        "ambiguity_no_context": {
+          "n": 3,
+          "r1_review_rate": 0.0,
+          "r1_review_or_tie_rate": 0.3333,
+          "r3_review_rate": 0.0
+        },
+        "ambiguity_with_context": {
+          "n": 3,
+          "r1_decisive_rate": 0.3333,
+          "r1_acc_on_clear": null,
+          "clear_n": 0
+        }
+      }
+    },
+    "qwen:Qwen/Qwen2.5-7B-Instruct": {
+      "ar->ru": {
+        "clear_cases": {
+          "n": 3,
+          "bleu_pick_acc": 0.3333,
+          "r1_acc": 0.6667,
+          "r3_acc": 0.6667,
+          "r1_review_rate": 0.0
+        },
+        "ambiguity_no_context": {
+          "n": 3,
+          "r1_review_rate": 0.0,
+          "r1_review_or_tie_rate": 0.3333,
+          "r3_review_rate": 0.0
+        },
+        "ambiguity_with_context": {
+          "n": 3,
+          "r1_decisive_rate": 0.6667,
+          "r1_acc_on_clear": null,
+          "clear_n": 0
+        }
+      },
+      "ru->ar": {
+        "clear_cases": {
+          "n": 6,
+          "bleu_pick_acc": 0.8333,
+          "r1_acc": 0.6667,
+          "r3_acc": 0.5,
+          "r1_review_rate": 0.0
+        },
+        "ambiguity_no_context": {
+          "n": 3,
+          "r1_review_rate": 0.0,
+          "r1_review_or_tie_rate": 0.3333,
+          "r3_review_rate": 0.0
+        },
+        "ambiguity_with_context": {
+          "n": 3,
+          "r1_decisive_rate": 1.0,
+          "r1_acc_on_clear": null,
+          "clear_n": 0
+        }
+      }
+    }
+  }
+}
