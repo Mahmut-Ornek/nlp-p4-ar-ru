@@ -1,0 +1,1632 @@
+{
+  "source_dir": "C:\\DERS_PDFLERI\\4.sinif\\NLP\\projeler\\nlp-p4-ar-ru\\outputs\\evals",
+  "verdict_views": {
+    "round1": "blind verdict",
+    "final": "round-1 verdict if position-consistent else Review",
+    "round3": "reference-revealed verdict"
+  },
+  "judges": {
+    "gemini": {
+      "ALL": {
+        "n": 392,
+        "position_consistency": 0.6888,
+        "review_rate_round1": 0.0281,
+        "blind_vs_ref_conflict_rate": 0.176,
+        "flagged_for_bilingual_review": 150,
+        "parse_errors": 0,
+        "cost_usd": 0.10994,
+        "win_counts_final": {
+          "Review": 127,
+          "Tie": 59,
+          "nllb_pivot": 113,
+          "nllb_direct": 93
+        },
+        "win_counts_round3": {
+          "nllb_pivot": 164,
+          "nllb_direct": 141,
+          "Tie": 78,
+          "Review": 9
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "gemini:gemini-3.5-flash-lite"
+        ]
+      },
+      "diagnostic|ar->ru": {
+        "n": 46,
+        "position_consistency": 0.7391,
+        "review_rate_round1": 0.0435,
+        "blind_vs_ref_conflict_rate": 0.1739,
+        "flagged_for_bilingual_review": 15,
+        "parse_errors": 0,
+        "cost_usd": 0.011119,
+        "win_counts_final": {
+          "Review": 13,
+          "nllb_direct": 9,
+          "Tie": 21,
+          "nllb_pivot": 3
+        },
+        "win_counts_round3": {
+          "Tie": 26,
+          "nllb_direct": 12,
+          "nllb_pivot": 7,
+          "Review": 1
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "gemini:gemini-3.5-flash-lite"
+        ]
+      },
+      "diagnostic|ru->ar": {
+        "n": 46,
+        "position_consistency": 0.6957,
+        "review_rate_round1": 0.0,
+        "blind_vs_ref_conflict_rate": 0.1522,
+        "flagged_for_bilingual_review": 17,
+        "parse_errors": 0,
+        "cost_usd": 0.011666,
+        "win_counts_final": {
+          "Tie": 12,
+          "nllb_pivot": 11,
+          "Review": 14,
+          "nllb_direct": 9
+        },
+        "win_counts_round3": {
+          "Tie": 15,
+          "nllb_pivot": 21,
+          "nllb_direct": 9,
+          "Review": 1
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "gemini:gemini-3.5-flash-lite"
+        ]
+      },
+      "flores_devtest|ar->ru": {
+        "n": 150,
+        "position_consistency": 0.6467,
+        "review_rate_round1": 0.06,
+        "blind_vs_ref_conflict_rate": 0.2267,
+        "flagged_for_bilingual_review": 70,
+        "parse_errors": 0,
+        "cost_usd": 0.043588,
+        "win_counts_final": {
+          "Review": 57,
+          "Tie": 12,
+          "nllb_pivot": 46,
+          "nllb_direct": 35
+        },
+        "win_counts_round3": {
+          "nllb_pivot": 62,
+          "nllb_direct": 63,
+          "Tie": 20,
+          "Review": 5
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "gemini:gemini-3.5-flash-lite"
+        ]
+      },
+      "flores_devtest|ru->ar": {
+        "n": 150,
+        "position_consistency": 0.7133,
+        "review_rate_round1": 0.0,
+        "blind_vs_ref_conflict_rate": 0.1333,
+        "flagged_for_bilingual_review": 48,
+        "parse_errors": 0,
+        "cost_usd": 0.043567,
+        "win_counts_final": {
+          "Review": 43,
+          "nllb_pivot": 53,
+          "nllb_direct": 40,
+          "Tie": 14
+        },
+        "win_counts_round3": {
+          "nllb_direct": 57,
+          "nllb_pivot": 74,
+          "Review": 2,
+          "Tie": 17
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "gemini:gemini-3.5-flash-lite"
+        ]
+      },
+      "diagnostic_win_counts_by_category": {
+        "ambiguity_no_context": {
+          "ar->ru": {
+            "Review": 2,
+            "nllb_direct": 2,
+            "Tie": 2
+          },
+          "ru->ar": {
+            "Tie": 2,
+            "Review": 2,
+            "nllb_pivot": 1,
+            "nllb_direct": 1
+          }
+        },
+        "ambiguity_with_context": {
+          "ar->ru": {
+            "Tie": 2,
+            "nllb_direct": 2,
+            "nllb_pivot": 1,
+            "Review": 1
+          },
+          "ru->ar": {
+            "nllb_direct": 2,
+            "Review": 3,
+            "nllb_pivot": 1
+          }
+        },
+        "gender_pivot_trap": {
+          "ar->ru": {
+            "nllb_direct": 2,
+            "Tie": 4,
+            "Review": 4
+          },
+          "ru->ar": {
+            "nllb_direct": 1,
+            "Tie": 5,
+            "Review": 2,
+            "nllb_pivot": 2
+          }
+        },
+        "polarity_flip": {
+          "ar->ru": {
+            "Review": 2,
+            "nllb_direct": 3,
+            "Tie": 3
+          },
+          "ru->ar": {
+            "Tie": 3,
+            "nllb_pivot": 2,
+            "Review": 3
+          }
+        },
+        "role_swap": {
+          "ar->ru": {
+            "Tie": 7,
+            "Review": 2,
+            "nllb_pivot": 1
+          },
+          "ru->ar": {
+            "Review": 3,
+            "Tie": 2,
+            "nllb_direct": 4,
+            "nllb_pivot": 1
+          }
+        },
+        "script_entity": {
+          "ar->ru": {
+            "nllb_pivot": 1,
+            "Review": 2,
+            "Tie": 3
+          },
+          "ru->ar": {
+            "nllb_pivot": 4,
+            "nllb_direct": 1,
+            "Review": 1
+          }
+        }
+      }
+    },
+    "qwen": {
+      "ALL": {
+        "n": 392,
+        "position_consistency": 0.4082,
+        "review_rate_round1": 0.0077,
+        "blind_vs_ref_conflict_rate": 0.3418,
+        "flagged_for_bilingual_review": 296,
+        "parse_errors": 0,
+        "cost_usd": 0,
+        "win_counts_final": {
+          "nllb_pivot": 63,
+          "Review": 233,
+          "nllb_direct": 72,
+          "Tie": 24
+        },
+        "win_counts_round3": {
+          "nllb_direct": 184,
+          "nllb_pivot": 175,
+          "Tie": 23,
+          "Review": 10
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "qwen:Qwen/Qwen2.5-7B-Instruct"
+        ]
+      },
+      "diagnostic|ar->ru": {
+        "n": 46,
+        "position_consistency": 0.4565,
+        "review_rate_round1": 0.0217,
+        "blind_vs_ref_conflict_rate": 0.3913,
+        "flagged_for_bilingual_review": 35,
+        "parse_errors": 0,
+        "cost_usd": 0,
+        "win_counts_final": {
+          "Review": 26,
+          "nllb_direct": 8,
+          "Tie": 8,
+          "nllb_pivot": 4
+        },
+        "win_counts_round3": {
+          "nllb_direct": 21,
+          "nllb_pivot": 18,
+          "Tie": 6,
+          "Review": 1
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "qwen:Qwen/Qwen2.5-7B-Instruct"
+        ]
+      },
+      "diagnostic|ru->ar": {
+        "n": 46,
+        "position_consistency": 0.4565,
+        "review_rate_round1": 0.0,
+        "blind_vs_ref_conflict_rate": 0.3478,
+        "flagged_for_bilingual_review": 32,
+        "parse_errors": 0,
+        "cost_usd": 0,
+        "win_counts_final": {
+          "Review": 25,
+          "nllb_pivot": 7,
+          "Tie": 6,
+          "nllb_direct": 8
+        },
+        "win_counts_round3": {
+          "Tie": 4,
+          "nllb_pivot": 25,
+          "nllb_direct": 16,
+          "Review": 1
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "qwen:Qwen/Qwen2.5-7B-Instruct"
+        ]
+      },
+      "flores_devtest|ar->ru": {
+        "n": 150,
+        "position_consistency": 0.4133,
+        "review_rate_round1": 0.0,
+        "blind_vs_ref_conflict_rate": 0.3533,
+        "flagged_for_bilingual_review": 115,
+        "parse_errors": 0,
+        "cost_usd": 0,
+        "win_counts_final": {
+          "nllb_pivot": 30,
+          "Review": 88,
+          "nllb_direct": 27,
+          "Tie": 5
+        },
+        "win_counts_round3": {
+          "nllb_direct": 75,
+          "nllb_pivot": 63,
+          "Tie": 7,
+          "Review": 5
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "qwen:Qwen/Qwen2.5-7B-Instruct"
+        ]
+      },
+      "flores_devtest|ru->ar": {
+        "n": 150,
+        "position_consistency": 0.3733,
+        "review_rate_round1": 0.0133,
+        "blind_vs_ref_conflict_rate": 0.3133,
+        "flagged_for_bilingual_review": 114,
+        "parse_errors": 0,
+        "cost_usd": 0,
+        "win_counts_final": {
+          "Review": 94,
+          "nllb_direct": 29,
+          "nllb_pivot": 22,
+          "Tie": 5
+        },
+        "win_counts_round3": {
+          "nllb_direct": 72,
+          "nllb_pivot": 69,
+          "Review": 3,
+          "Tie": 6
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "qwen:Qwen/Qwen2.5-7B-Instruct"
+        ]
+      },
+      "diagnostic_win_counts_by_category": {
+        "ambiguity_no_context": {
+          "ar->ru": {
+            "Review": 1,
+            "nllb_direct": 3,
+            "Tie": 2
+          },
+          "ru->ar": {
+            "nllb_direct": 1,
+            "Review": 3,
+            "nllb_pivot": 1,
+            "Tie": 1
+          }
+        },
+        "ambiguity_with_context": {
+          "ar->ru": {
+            "Review": 4,
+            "nllb_pivot": 1,
+            "nllb_direct": 1
+          },
+          "ru->ar": {
+            "Review": 4,
+            "nllb_pivot": 1,
+            "nllb_direct": 1
+          }
+        },
+        "gender_pivot_trap": {
+          "ar->ru": {
+            "Review": 5,
+            "Tie": 3,
+            "nllb_direct": 1,
+            "nllb_pivot": 1
+          },
+          "ru->ar": {
+            "nllb_direct": 2,
+            "Review": 6,
+            "Tie": 1,
+            "nllb_pivot": 1
+          }
+        },
+        "polarity_flip": {
+          "ar->ru": {
+            "Review": 6,
+            "nllb_direct": 2
+          },
+          "ru->ar": {
+            "Review": 4,
+            "nllb_pivot": 2,
+            "Tie": 1,
+            "nllb_direct": 1
+          }
+        },
+        "role_swap": {
+          "ar->ru": {
+            "Tie": 3,
+            "Review": 5,
+            "nllb_direct": 1,
+            "nllb_pivot": 1
+          },
+          "ru->ar": {
+            "Review": 4,
+            "Tie": 3,
+            "nllb_direct": 3
+          }
+        },
+        "script_entity": {
+          "ar->ru": {
+            "Review": 5,
+            "nllb_pivot": 1
+          },
+          "ru->ar": {
+            "Review": 4,
+            "nllb_pivot": 2
+          }
+        }
+      }
+    },
+    "jev": {
+      "ALL": {
+        "n": 492,
+        "position_consistency": 0.7215,
+        "review_rate_round1": 0.1646,
+        "blind_vs_ref_conflict_rate": 0.252,
+        "flagged_for_bilingual_review": 204,
+        "parse_errors": 0,
+        "cost_usd": 0.06403,
+        "win_counts_final": {
+          "Review": 168,
+          "Tie": 92,
+          "nllb_direct": 102,
+          "nllb_pivot": 130
+        },
+        "win_counts_round3": {
+          "Review": 79,
+          "Tie": 85,
+          "nllb_pivot": 172,
+          "nllb_direct": 156
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "jev:jev-1.14.0"
+        ]
+      },
+      "diagnostic|ar->ru": {
+        "n": 46,
+        "position_consistency": 0.7609,
+        "review_rate_round1": 0.2174,
+        "blind_vs_ref_conflict_rate": 0.2609,
+        "flagged_for_bilingual_review": 17,
+        "parse_errors": 0,
+        "cost_usd": 0.005319,
+        "win_counts_final": {
+          "Tie": 23,
+          "Review": 13,
+          "nllb_direct": 8,
+          "nllb_pivot": 2
+        },
+        "win_counts_round3": {
+          "nllb_pivot": 6,
+          "nllb_direct": 11,
+          "Tie": 21,
+          "Review": 8
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "jev:jev-1.14.0"
+        ]
+      },
+      "diagnostic|ru->ar": {
+        "n": 46,
+        "position_consistency": 0.8043,
+        "review_rate_round1": 0.087,
+        "blind_vs_ref_conflict_rate": 0.1739,
+        "flagged_for_bilingual_review": 13,
+        "parse_errors": 0,
+        "cost_usd": 0.00528,
+        "win_counts_final": {
+          "Review": 10,
+          "nllb_pivot": 13,
+          "Tie": 13,
+          "nllb_direct": 10
+        },
+        "win_counts_round3": {
+          "nllb_direct": 16,
+          "nllb_pivot": 16,
+          "Review": 2,
+          "Tie": 12
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "jev:jev-1.14.0"
+        ]
+      },
+      "flores_devtest|ar->ru": {
+        "n": 200,
+        "position_consistency": 0.68,
+        "review_rate_round1": 0.145,
+        "blind_vs_ref_conflict_rate": 0.28,
+        "flagged_for_bilingual_review": 90,
+        "parse_errors": 0,
+        "cost_usd": 0.027056,
+        "win_counts_final": {
+          "Review": 76,
+          "Tie": 23,
+          "nllb_direct": 42,
+          "nllb_pivot": 59
+        },
+        "win_counts_round3": {
+          "Review": 33,
+          "Tie": 21,
+          "nllb_pivot": 73,
+          "nllb_direct": 73
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "jev:jev-1.14.0"
+        ]
+      },
+      "flores_devtest|ru->ar": {
+        "n": 200,
+        "position_consistency": 0.735,
+        "review_rate_round1": 0.19,
+        "blind_vs_ref_conflict_rate": 0.24,
+        "flagged_for_bilingual_review": 84,
+        "parse_errors": 0,
+        "cost_usd": 0.026375,
+        "win_counts_final": {
+          "nllb_direct": 42,
+          "Tie": 33,
+          "nllb_pivot": 56,
+          "Review": 69
+        },
+        "win_counts_round3": {
+          "Review": 36,
+          "nllb_direct": 56,
+          "Tie": 31,
+          "nllb_pivot": 77
+        },
+        "prompt_versions": [
+          "v1"
+        ],
+        "judge_models": [
+          "jev:jev-1.14.0"
+        ]
+      },
+      "diagnostic_win_counts_by_category": {
+        "ambiguity_no_context": {
+          "ar->ru": {
+            "Review": 1,
+            "nllb_direct": 3,
+            "Tie": 2
+          },
+          "ru->ar": {
+            "Tie": 2,
+            "Review": 1,
+            "nllb_direct": 2,
+            "nllb_pivot": 1
+          }
+        },
+        "ambiguity_with_context": {
+          "ar->ru": {
+            "Tie": 2,
+            "Review": 2,
+            "nllb_direct": 2
+          },
+          "ru->ar": {
+            "nllb_direct": 1,
+            "nllb_pivot": 2,
+            "Review": 2,
+            "Tie": 1
+          }
+        },
+        "gender_pivot_trap": {
+          "ar->ru": {
+            "nllb_direct": 1,
+            "Review": 4,
+            "Tie": 4,
+            "nllb_pivot": 1
+          },
+          "ru->ar": {
+            "nllb_direct": 1,
+            "Tie": 4,
+            "Review": 3,
+            "nllb_pivot": 2
+          }
+        },
+        "polarity_flip": {
+          "ar->ru": {
+            "Tie": 5,
+            "Review": 1,
+            "nllb_direct": 2
+          },
+          "ru->ar": {
+            "Review": 1,
+            "nllb_pivot": 3,
+            "Tie": 3,
+            "nllb_direct": 1
+          }
+        },
+        "role_swap": {
+          "ar->ru": {
+            "Tie": 7,
+            "Review": 3
+          },
+          "ru->ar": {
+            "Review": 1,
+            "Tie": 3,
+            "nllb_direct": 5,
+            "nllb_pivot": 1
+          }
+        },
+        "script_entity": {
+          "ar->ru": {
+            "nllb_pivot": 1,
+            "Review": 2,
+            "Tie": 3
+          },
+          "ru->ar": {
+            "nllb_pivot": 4,
+            "Review": 2
+          }
+        }
+      }
+    }
+  },
+  "judge_agreement": {
+    "pairwise_cohen": {
+      "gemini~jev": {
+        "ALL": {
+          "round1": {
+            "n": 392,
+            "kappa": 0.444,
+            "agreement": 0.602
+          },
+          "final": {
+            "n": 392,
+            "kappa": 0.42,
+            "agreement": 0.5714
+          },
+          "round3": {
+            "n": 392,
+            "kappa": 0.4358,
+            "agreement": 0.6046
+          }
+        },
+        "diagnostic|ar->ru": {
+          "round1": {
+            "n": 46,
+            "kappa": 0.6074,
+            "agreement": 0.7391
+          },
+          "final": {
+            "n": 46,
+            "kappa": 0.6017,
+            "agreement": 0.7391
+          },
+          "round3": {
+            "n": 46,
+            "kappa": 0.4697,
+            "agreement": 0.6522
+          }
+        },
+        "diagnostic|ru->ar": {
+          "round1": {
+            "n": 46,
+            "kappa": 0.6201,
+            "agreement": 0.7391
+          },
+          "final": {
+            "n": 46,
+            "kappa": 0.4783,
+            "agreement": 0.6087
+          },
+          "round3": {
+            "n": 46,
+            "kappa": 0.5887,
+            "agreement": 0.7174
+          }
+        },
+        "flores_devtest|ar->ru": {
+          "round1": {
+            "n": 150,
+            "kappa": 0.3306,
+            "agreement": 0.5333
+          },
+          "final": {
+            "n": 150,
+            "kappa": 0.3547,
+            "agreement": 0.54
+          },
+          "round3": {
+            "n": 150,
+            "kappa": 0.3719,
+            "agreement": 0.5733
+          }
+        },
+        "flores_devtest|ru->ar": {
+          "round1": {
+            "n": 150,
+            "kappa": 0.4096,
+            "agreement": 0.5867
+          },
+          "final": {
+            "n": 150,
+            "kappa": 0.3702,
+            "agreement": 0.54
+          },
+          "round3": {
+            "n": 150,
+            "kappa": 0.3869,
+            "agreement": 0.5867
+          }
+        }
+      },
+      "gemini~qwen": {
+        "ALL": {
+          "round1": {
+            "n": 392,
+            "kappa": 0.2712,
+            "agreement": 0.5357
+          },
+          "final": {
+            "n": 392,
+            "kappa": 0.2149,
+            "agreement": 0.4439
+          },
+          "round3": {
+            "n": 392,
+            "kappa": 0.209,
+            "agreement": 0.5
+          }
+        },
+        "diagnostic|ar->ru": {
+          "round1": {
+            "n": 46,
+            "kappa": 0.3011,
+            "agreement": 0.5217
+          },
+          "final": {
+            "n": 46,
+            "kappa": 0.2464,
+            "agreement": 0.4565
+          },
+          "round3": {
+            "n": 46,
+            "kappa": 0.1853,
+            "agreement": 0.3913
+          }
+        },
+        "diagnostic|ru->ar": {
+          "round1": {
+            "n": 46,
+            "kappa": 0.4795,
+            "agreement": 0.6522
+          },
+          "final": {
+            "n": 46,
+            "kappa": 0.5236,
+            "agreement": 0.6522
+          },
+          "round3": {
+            "n": 46,
+            "kappa": 0.3694,
+            "agreement": 0.587
+          }
+        },
+        "flores_devtest|ar->ru": {
+          "round1": {
+            "n": 150,
+            "kappa": 0.258,
+            "agreement": 0.5467
+          },
+          "final": {
+            "n": 150,
+            "kappa": 0.1953,
+            "agreement": 0.46
+          },
+          "round3": {
+            "n": 150,
+            "kappa": 0.1681,
+            "agreement": 0.4933
+          }
+        },
+        "flores_devtest|ru->ar": {
+          "round1": {
+            "n": 150,
+            "kappa": 0.1496,
+            "agreement": 0.4933
+          },
+          "final": {
+            "n": 150,
+            "kappa": 0.1035,
+            "agreement": 0.36
+          },
+          "round3": {
+            "n": 150,
+            "kappa": 0.1693,
+            "agreement": 0.5133
+          }
+        }
+      },
+      "jev~qwen": {
+        "ALL": {
+          "round1": {
+            "n": 392,
+            "kappa": 0.2305,
+            "agreement": 0.4515
+          },
+          "final": {
+            "n": 392,
+            "kappa": 0.2194,
+            "agreement": 0.4439
+          },
+          "round3": {
+            "n": 392,
+            "kappa": 0.1621,
+            "agreement": 0.4286
+          }
+        },
+        "diagnostic|ar->ru": {
+          "round1": {
+            "n": 46,
+            "kappa": 0.2276,
+            "agreement": 0.413
+          },
+          "final": {
+            "n": 46,
+            "kappa": 0.2142,
+            "agreement": 0.4348
+          },
+          "round3": {
+            "n": 46,
+            "kappa": 0.1601,
+            "agreement": 0.3478
+          }
+        },
+        "diagnostic|ru->ar": {
+          "round1": {
+            "n": 46,
+            "kappa": 0.4348,
+            "agreement": 0.6087
+          },
+          "final": {
+            "n": 46,
+            "kappa": 0.2604,
+            "agreement": 0.4348
+          },
+          "round3": {
+            "n": 46,
+            "kappa": 0.2823,
+            "agreement": 0.5217
+          }
+        },
+        "flores_devtest|ar->ru": {
+          "round1": {
+            "n": 150,
+            "kappa": 0.2257,
+            "agreement": 0.4733
+          },
+          "final": {
+            "n": 150,
+            "kappa": 0.2725,
+            "agreement": 0.5
+          },
+          "round3": {
+            "n": 150,
+            "kappa": 0.1185,
+            "agreement": 0.42
+          }
+        },
+        "flores_devtest|ru->ar": {
+          "round1": {
+            "n": 150,
+            "kappa": 0.139,
+            "agreement": 0.3933
+          },
+          "final": {
+            "n": 150,
+            "kappa": 0.129,
+            "agreement": 0.3933
+          },
+          "round3": {
+            "n": 150,
+            "kappa": 0.1534,
+            "agreement": 0.4333
+          }
+        }
+      }
+    },
+    "disagreements": {
+      "gemini~jev": {
+        "n": 168,
+        "by_group": {
+          "diagnostic|ar->ru": 12,
+          "diagnostic|ru->ar": 18,
+          "flores_devtest|ar->ru": 69,
+          "flores_devtest|ru->ar": 69
+        },
+        "by_diagnostic_category": {
+          "ambiguity_with_context": 7,
+          "ambiguity_no_context": 2,
+          "gender_pivot_trap": 7,
+          "polarity_flip": 8,
+          "role_swap": 3,
+          "script_entity": 3
+        },
+        "examples": [
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "amb_ar01_with_context",
+            "gemini": "nllb_pivot",
+            "jev": "nllb_direct"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "amb_ar03_no_context",
+            "gemini": "Review",
+            "jev": "nllb_direct"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "amb_ru02_with_context",
+            "gemini": "nllb_direct",
+            "jev": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen01_fem",
+            "gemini": "Review",
+            "jev": "Tie"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen02_masc",
+            "gemini": "Tie",
+            "jev": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen05_fem",
+            "gemini": "Review",
+            "jev": "nllb_pivot"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen05_masc",
+            "gemini": "nllb_direct",
+            "jev": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "pol02_negative",
+            "gemini": "nllb_direct",
+            "jev": "Tie"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "pol03_negative",
+            "gemini": "nllb_direct",
+            "jev": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "pol05_negative",
+            "gemini": "Review",
+            "jev": "Tie"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "pol05_positive",
+            "gemini": "Review",
+            "jev": "nllb_direct"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "role05_director_warned",
+            "gemini": "nllb_pivot",
+            "jev": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ru->ar",
+            "id": "amb_ar01_with_context",
+            "gemini": "Review",
+            "jev": "nllb_pivot"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ru->ar",
+            "id": "amb_ar02_with_context",
+            "gemini": "nllb_pivot",
+            "jev": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ru->ar",
+            "id": "amb_ru01_no_context",
+            "gemini": "Review",
+            "jev": "nllb_direct"
+          }
+        ]
+      },
+      "gemini~qwen": {
+        "n": 218,
+        "by_group": {
+          "diagnostic|ar->ru": 25,
+          "diagnostic|ru->ar": 16,
+          "flores_devtest|ar->ru": 81,
+          "flores_devtest|ru->ar": 96
+        },
+        "by_diagnostic_category": {
+          "ambiguity_no_context": 3,
+          "ambiguity_with_context": 4,
+          "script_entity": 8,
+          "gender_pivot_trap": 10,
+          "polarity_flip": 9,
+          "role_swap": 7
+        },
+        "examples": [
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "amb_ar03_no_context",
+            "gemini": "Review",
+            "qwen": "nllb_direct"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "amb_ar03_with_context",
+            "gemini": "Tie",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "amb_ru02_with_context",
+            "gemini": "nllb_direct",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "amb_ru03_with_context",
+            "gemini": "Tie",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "ent01_ibn_sina",
+            "gemini": "Tie",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "ent01_khwarizmi",
+            "gemini": "Review",
+            "qwen": "nllb_pivot"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "ent02_jeddah",
+            "gemini": "nllb_pivot",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "ent03_novosibirsk",
+            "gemini": "Tie",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "ent03_yekaterinburg",
+            "gemini": "Tie",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen02_fem",
+            "gemini": "Review",
+            "qwen": "nllb_direct"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen02_masc",
+            "gemini": "Tie",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen03_fem",
+            "gemini": "nllb_direct",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen04_fem",
+            "gemini": "Review",
+            "qwen": "nllb_pivot"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen05_masc",
+            "gemini": "nllb_direct",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "pol01_negative",
+            "gemini": "Tie",
+            "qwen": "Review"
+          }
+        ]
+      },
+      "jev~qwen": {
+        "n": 218,
+        "by_group": {
+          "diagnostic|ar->ru": 26,
+          "diagnostic|ru->ar": 26,
+          "flores_devtest|ar->ru": 75,
+          "flores_devtest|ru->ar": 91
+        },
+        "by_diagnostic_category": {
+          "ambiguity_with_context": 9,
+          "script_entity": 9,
+          "gender_pivot_trap": 11,
+          "polarity_flip": 10,
+          "role_swap": 10,
+          "ambiguity_no_context": 3
+        },
+        "examples": [
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "amb_ar01_with_context",
+            "jev": "nllb_direct",
+            "qwen": "nllb_pivot"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "amb_ar03_with_context",
+            "jev": "Tie",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "amb_ru03_with_context",
+            "jev": "Tie",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "ent01_ibn_sina",
+            "jev": "Tie",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "ent01_khwarizmi",
+            "jev": "Review",
+            "qwen": "nllb_pivot"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "ent02_jeddah",
+            "jev": "nllb_pivot",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "ent03_novosibirsk",
+            "jev": "Tie",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "ent03_yekaterinburg",
+            "jev": "Tie",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen01_fem",
+            "jev": "Tie",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen02_fem",
+            "jev": "Review",
+            "qwen": "nllb_direct"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen03_fem",
+            "jev": "nllb_direct",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen04_fem",
+            "jev": "Review",
+            "qwen": "nllb_pivot"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "gen05_fem",
+            "jev": "nllb_pivot",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "pol01_negative",
+            "jev": "Tie",
+            "qwen": "Review"
+          },
+          {
+            "item_set": "diagnostic",
+            "direction": "ar->ru",
+            "id": "pol01_positive",
+            "jev": "Tie",
+            "qwen": "Review"
+          }
+        ]
+      }
+    },
+    "fleiss_all_judges": {
+      "judges": [
+        "gemini",
+        "jev",
+        "qwen"
+      ],
+      "round1": {
+        "n": 392,
+        "raters": 3,
+        "kappa": 0.3081,
+        "agreement": 0.5298
+      },
+      "final": {
+        "n": 392,
+        "raters": 3,
+        "kappa": 0.2749,
+        "agreement": 0.4864
+      },
+      "round3": {
+        "n": 392,
+        "raters": 3,
+        "kappa": 0.2646,
+        "agreement": 0.5111
+      }
+    }
+  },
+  "human": {
+    "annotators": {
+      "shahem": 50,
+      "ibrahim": 50
+    },
+    "human_human": {
+      "ibrahim~shahem": {
+        "ALL": {
+          "n": 0,
+          "kappa": null,
+          "agreement": null
+        }
+      }
+    },
+    "human_judge": {
+      "ibrahim~gemini": {
+        "ALL": {
+          "round1": {
+            "n": 50,
+            "kappa": 0.1841,
+            "agreement": 0.44
+          },
+          "final": {
+            "n": 50,
+            "kappa": 0.1815,
+            "agreement": 0.34
+          },
+          "round3": {
+            "n": 50,
+            "kappa": 0.3275,
+            "agreement": 0.54
+          }
+        },
+        "flores_devtest|ar->ru": {
+          "round1": {
+            "n": 50,
+            "kappa": 0.1841,
+            "agreement": 0.44
+          },
+          "final": {
+            "n": 50,
+            "kappa": 0.1815,
+            "agreement": 0.34
+          },
+          "round3": {
+            "n": 50,
+            "kappa": 0.3275,
+            "agreement": 0.54
+          }
+        }
+      },
+      "ibrahim~jev": {
+        "ALL": {
+          "round1": {
+            "n": 50,
+            "kappa": 0.1799,
+            "agreement": 0.42
+          },
+          "final": {
+            "n": 50,
+            "kappa": 0.175,
+            "agreement": 0.34
+          },
+          "round3": {
+            "n": 50,
+            "kappa": 0.1979,
+            "agreement": 0.4
+          }
+        },
+        "flores_devtest|ar->ru": {
+          "round1": {
+            "n": 50,
+            "kappa": 0.1799,
+            "agreement": 0.42
+          },
+          "final": {
+            "n": 50,
+            "kappa": 0.175,
+            "agreement": 0.34
+          },
+          "round3": {
+            "n": 50,
+            "kappa": 0.1979,
+            "agreement": 0.4
+          }
+        }
+      },
+      "ibrahim~qwen": {
+        "ALL": {
+          "round1": {
+            "n": 50,
+            "kappa": 0.284,
+            "agreement": 0.52
+          },
+          "final": {
+            "n": 50,
+            "kappa": 0.1252,
+            "agreement": 0.24
+          },
+          "round3": {
+            "n": 50,
+            "kappa": 0.1309,
+            "agreement": 0.4
+          }
+        },
+        "flores_devtest|ar->ru": {
+          "round1": {
+            "n": 50,
+            "kappa": 0.284,
+            "agreement": 0.52
+          },
+          "final": {
+            "n": 50,
+            "kappa": 0.1252,
+            "agreement": 0.24
+          },
+          "round3": {
+            "n": 50,
+            "kappa": 0.1309,
+            "agreement": 0.4
+          }
+        }
+      },
+      "shahem~gemini": {
+        "ALL": {
+          "round1": {
+            "n": 50,
+            "kappa": 0.3648,
+            "agreement": 0.58
+          },
+          "final": {
+            "n": 50,
+            "kappa": 0.314,
+            "agreement": 0.48
+          },
+          "round3": {
+            "n": 50,
+            "kappa": 0.2861,
+            "agreement": 0.52
+          }
+        },
+        "flores_devtest|ru->ar": {
+          "round1": {
+            "n": 50,
+            "kappa": 0.3648,
+            "agreement": 0.58
+          },
+          "final": {
+            "n": 50,
+            "kappa": 0.314,
+            "agreement": 0.48
+          },
+          "round3": {
+            "n": 50,
+            "kappa": 0.2861,
+            "agreement": 0.52
+          }
+        }
+      },
+      "shahem~jev": {
+        "ALL": {
+          "round1": {
+            "n": 50,
+            "kappa": 0.3307,
+            "agreement": 0.52
+          },
+          "final": {
+            "n": 50,
+            "kappa": 0.2288,
+            "agreement": 0.4
+          },
+          "round3": {
+            "n": 50,
+            "kappa": 0.2607,
+            "agreement": 0.46
+          }
+        },
+        "flores_devtest|ru->ar": {
+          "round1": {
+            "n": 50,
+            "kappa": 0.3307,
+            "agreement": 0.52
+          },
+          "final": {
+            "n": 50,
+            "kappa": 0.2288,
+            "agreement": 0.4
+          },
+          "round3": {
+            "n": 50,
+            "kappa": 0.2607,
+            "agreement": 0.46
+          }
+        }
+      },
+      "shahem~qwen": {
+        "ALL": {
+          "round1": {
+            "n": 50,
+            "kappa": 0.1191,
+            "agreement": 0.42
+          },
+          "final": {
+            "n": 50,
+            "kappa": 0.0274,
+            "agreement": 0.22
+          },
+          "round3": {
+            "n": 50,
+            "kappa": 0.1828,
+            "agreement": 0.46
+          }
+        },
+        "flores_devtest|ru->ar": {
+          "round1": {
+            "n": 50,
+            "kappa": 0.1191,
+            "agreement": 0.42
+          },
+          "final": {
+            "n": 50,
+            "kappa": 0.0274,
+            "agreement": 0.22
+          },
+          "round3": {
+            "n": 50,
+            "kappa": 0.1828,
+            "agreement": 0.46
+          }
+        }
+      }
+    },
+    "human_error_types": {
+      "shahem": {
+        "omission": 2,
+        "mistranslation": 17,
+        "fluency": 10,
+        "entity_drift": 4,
+        "wrong_script_or_copy": 1,
+        "role_swap": 1
+      },
+      "ibrahim": {}
+    }
+  },
+  "abstention": {
+    "gemini": {
+      "round1": {
+        "no_context_abstained": 0.0,
+        "with_context_decided": 1.0,
+        "abstention_accuracy": 0.5,
+        "n_no_context": 12,
+        "n_with_context": 12
+      },
+      "final": {
+        "no_context_abstained": 0.3333,
+        "with_context_decided": 0.6667,
+        "abstention_accuracy": 0.5,
+        "n_no_context": 12,
+        "n_with_context": 12
+      },
+      "round3": {
+        "no_context_abstained": 0.0,
+        "with_context_decided": 0.9167,
+        "abstention_accuracy": 0.4583,
+        "n_no_context": 12,
+        "n_with_context": 12
+      }
+    },
+    "qwen": {
+      "round1": {
+        "no_context_abstained": 0.0,
+        "with_context_decided": 0.9167,
+        "abstention_accuracy": 0.4583,
+        "n_no_context": 12,
+        "n_with_context": 12
+      },
+      "final": {
+        "no_context_abstained": 0.3333,
+        "with_context_decided": 0.3333,
+        "abstention_accuracy": 0.3333,
+        "n_no_context": 12,
+        "n_with_context": 12
+      },
+      "round3": {
+        "no_context_abstained": 0.0,
+        "with_context_decided": 0.9167,
+        "abstention_accuracy": 0.4583,
+        "n_no_context": 12,
+        "n_with_context": 12
+      }
+    },
+    "jev": {
+      "round1": {
+        "no_context_abstained": 0.0,
+        "with_context_decided": 0.75,
+        "abstention_accuracy": 0.375,
+        "n_no_context": 12,
+        "n_with_context": 12
+      },
+      "final": {
+        "no_context_abstained": 0.1667,
+        "with_context_decided": 0.6667,
+        "abstention_accuracy": 0.4167,
+        "n_no_context": 12,
+        "n_with_context": 12
+      },
+      "round3": {
+        "no_context_abstained": 0.0833,
+        "with_context_decided": 0.9167,
+        "abstention_accuracy": 0.5,
+        "n_no_context": 12,
+        "n_with_context": 12
+      }
+    }
+  }
+}
