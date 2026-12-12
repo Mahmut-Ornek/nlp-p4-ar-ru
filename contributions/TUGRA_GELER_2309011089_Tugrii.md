@@ -1,0 +1,22 @@
+# Tugra Geler — 2309011089 — @Tugrii
+
+Role: 3-round LLM-as-a-Judge architecture, TypeSafe AI Jev & 3-model council integration, `flores_dev` prompt tuning & budget calibration, reliability/kappa evaluation, and blind human-review sheet tooling.
+
+## 3-Round Judge Engine & Multi-Provider Council
+* Implemented the 3-round pairwise MT judge pipeline against `src/judge/provider.py` and `CONTRACTS.md` across three merged pull requests (`tugra/jev-judge`, `tugra/judge-runs`, `tugra/gemini-and-diagnostics`):
+  * `src/judge/prompts.py`: Unified prompt specification for chat LLMs (structured JSON extraction of participants, actions/polarity, details/gender, omissions, and FLORES-safe evidence) and Jev's typed `Choice` + `ambiguous` Companion `Noul` + quality `Noul` checks, protected by `PROMPT_VERSION` and a `PROMPT_FROZEN` gate blocking non-dev runs before freezing.
+  * `src/judge/protocol.py`, `src/judge/items.py`, and `src/judge/run_judge.py`: Seeded deterministic per-item A/B randomization (`ab_assignment`), three independent stateless rounds per item (Round 1 Blind → Round 2 Position-Bias Swap with label back-mapping and `position_consistent` → Round 3 Reference Revealed with `conflict_with_blind` and `flag_for_bilingual_review`), resume support, `--max-cost` budget guards, per-record schema validation (`JudgeRecord`), and provenance logging (`outputs/evals/run_log_judge.jsonl`).
+  * `src/judge/providers/{base,jev,llm,qwen_local,mock}.py`: Zero-extra-dependency stdlib HTTP client (backoff retries, RPM throttling, JSON parse fallback) for **TypeSafe AI Jev** (`POST /v1/systemone` with calibrated confidence/ambiguity `Review` abstention and input-token cost tracking), cloud council providers (`gemini`, `cohere`, `nvidia`, `sambanova`, `groq`, `openrouter`, `openai`, `anthropic`), lazy-imported open-weights **Qwen2.5-7B-Instruct** (`--judge qwen`, 4-bit NF4 on Google Colab T4) with a reproducible notebook (`src/judge/colab_qwen_judge.ipynb`), and offline mock judges for CI.
+* Added judge documentation (`docs/judge.md`), `.env.example`, FLORES-safe `.gitignore` rules (`judge_raw/`, `judge_dev_candidates/`, `human_sheets/`), and 13 unit tests in `tests/test_judge.py` covering prompt parsing, Jev/council providers, 3-round swap/conflict behavior, Cohen's/Fleiss' κ, abstention accuracy, and the prompt-freeze gate.
+
+## Dev Tuning, Budget Calibration & Council Execution
+* Regenerated local FLORES+ splits at the pinned revision, verified SHA-256 hashes against `data/manifest.json`, and built `src/judge/make_dev_candidates.py` to run prompt tuning and sanity checks strictly on `flores_dev` without touching `flores_devtest`.
+* Completed `v1` `flores_dev` tuning and sanity checks for Gemini (`gemini-3.5-flash-lite`, 30 + 30 items) and Jev (`jev-1.14.0`, 10-item budget dry-run + 30-item sanity check) under `outputs/evals/tuning/v1/`, confirmed cost scaling well within the `$4.89` Jev credit, and froze prompt `v1` (`PROMPT_FROZEN = True`) prior to any held-out runs.
+* Executed and validated (`scripts.validate judge` + `pytest`, zero raw FLORES text committed) all 3 council judges across `flores_devtest` (`nllb_direct` vs. `nllb_pivot`) and `diagnostic_suite.jsonl` (46 items × 2 directions):
+  * `outputs/evals/judge_jev.jsonl` (`jev:jev-1.14.0`): 492 three-round items (400 `flores_devtest` + 92 `diagnostic`).
+  * `outputs/evals/judge_council_gemini.jsonl` (`gemini:gemini-3.5-flash-lite`): 392 three-round items (300 `flores_devtest` + 92 `diagnostic`).
+  * `outputs/evals/judge_council_qwen.jsonl` (`qwen:Qwen/Qwen2.5-7B-Instruct`, Colab T4): 392 three-round items (300 `flores_devtest` + 92 `diagnostic`).
+
+## Reliability, Calibration & Bilingual Review Tooling
+* Implemented and ran `src/judge/reliability.py` to produce `outputs/evals/kappa_summary.json` and `outputs/evals/judge_summary.md`, computing order-invariant Position Consistency %, pairwise Cohen's κ and 3-judge Fleiss' κ (with disagreement examples), per-direction Human–Judge κ against both `human_eval_ar.jsonl` (Shahem, `ru->ar`, 50 items) and `human_eval_ru.jsonl` (İbrahim, `ar->ru`, 50 items), win counts per slice, and `Review` abstention accuracy on `ambiguity_no_context` vs. `ambiguity_with_context` pairs.
+* Built `src/judge/export_review_queue.py` and privately delivered the gitignored blind human-evaluation worksheets (`blind_worksheet_flores_devtest.tsv` and pre-keyed JSONL templates aligned to the exact judge A/B seed) and Round 3 conflict queue (`round3_conflicts.jsonl`) to Shahem and İbrahim.
