@@ -75,7 +75,7 @@ Dialectal Arabic is out of scope. Arabic is right-to-left and Russian is Cyrilli
 
 ## 5. Diagnostic suite (committed, no FLORES text)
 
-`data/diagnostic_suite.jsonl`: 46 items = 23 minimal pairs, written natively in Arabic (Shahem) and Russian (İbrahim), **not** translated from English. Categories: polarity flip (8), role swap (10), gender pivot trap (10), script entity (6), ambiguity without context (6), ambiguity with context (6). Every row and its English gloss is listed in [`diagnostic_glosses.md`](diagnostic_glosses.md).
+`data/diagnostic_suite.jsonl`: 46 items = 23 minimal pairs, written natively in Arabic (Shahem) and Russian (İbrahim), **not** translated from English. Categories: polarity flip (8), role swap (10), gender pivot trap (10), script entity (6), ambiguity without context (6), ambiguity with context (6). Every row and its English gloss is listed in [`diagnostic_glosses.md`](../diagnostic_glosses.md).
 
 ## 6. SHA-256 verification policy
 
